@@ -1,0 +1,221 @@
+#!/bin/sh
+
+# Build the audio menu from PipeWire's current cards, ports and sinks.
+set -u
+
+state_root=$(printenv XDG_STATE_HOME 2>/dev/null)
+[ -n "$state_root" ] || state_root="$HOME/.local/state"
+STATE_DIR="$state_root/sway"
+STATE_FILE="$STATE_DIR/audio-output"
+
+notify() {
+    command -v notify-send >/dev/null 2>&1 || return 0
+    notify-send "Audio output" "$1" >/dev/null 2>&1 || true
+}
+
+remember() {
+    mkdir -p "$STATE_DIR" || return 1
+    printf '%s %s %s\n' "$1" "$2" "$3" >"$STATE_FILE"
+}
+
+# Tab-separated fields: label, kind, card/sink name, profile, port.
+# ALSA ports include inactive profiles, so another monitor remains selectable
+# even when PipeWire currently exposes only one HDMI sink for that card.
+output_rows() {
+    {
+        pactl -f json list cards 2>/dev/null |
+            jq -r '
+                .[] | select(.name | startswith("alsa_card.")) as $card
+                | $card.ports | to_entries[] as $port
+                | select($port.key | contains("output"))
+                | select($port.value.availability != "not available")
+                | [$port.value.profiles[]?
+                    | select(startswith("output:"))
+                    | select(($card.profiles[.].sinks // 0) > 0)
+                    | select($card.profiles[.].available != false)
+                  ] as $profiles
+                | select($profiles | length > 0)
+                | (($card.active_profile // "") | contains("input:")) as $keep_input
+                | ($profiles
+                    | sort_by((if $keep_input then contains("+input:") else (contains("+") | not) end),
+                        contains("stereo"), ($card.profiles[.].priority // 0))
+                    | .[-1]) as $profile
+                | ($port.value.properties["device.product.name"] // "") as $product
+                | (if $product != "" then
+                    $product + " — " + $port.value.description
+                   else
+                    $port.value.description + " — " + ($card.properties["device.description"] // $card.name)
+                   end) as $label
+                | [($label | gsub("[\t\r\n]"; " ")), "card", $card.name, $profile, $port.key]
+                | @tsv
+            ' 2>/dev/null
+
+        # BlueZ and virtual sinks do not need an ALSA card-profile switch.
+        # An ALSA sink without ports is also exposed as a fallback.
+        pactl -f json list sinks 2>/dev/null |
+            jq -r '
+                .[]
+                | select((.name | startswith("alsa_output.") | not) or ((.ports // []) | length == 0))
+                | [((.description // .name) | gsub("[\t\r\n]"; " ")), "sink", .name, "", ""]
+                | @tsv
+            ' 2>/dev/null
+    } | awk -F '\t' '
+        BEGIN { OFS = "\t" }
+        {
+            label = $1
+            count[label]++
+            if (count[label] > 1) $1 = label " #" count[label]
+            print
+        }
+    '
+}
+
+sink_for_card_port() {
+    pactl -f json list sinks 2>/dev/null |
+        jq -r --arg card "$1" --arg port "$2" '
+            [.[] | select(.properties["device.name"] == $card
+                and any(.ports[]?; .name == $port)) | .name][0] // empty
+        ' 2>/dev/null
+}
+
+sink_exists() {
+    pactl list short sinks 2>/dev/null |
+        awk -v sink="$1" '$2 == sink { found = 1 } END { exit !found }'
+}
+
+remember_wireplumber_default() {
+    node_id=$(
+        wpctl status -n 2>/dev/null |
+            awk -v sink="$1" '
+                index($0, sink) {
+                    for (i = 1; i <= NF; i++) {
+                        if ($i ~ /^[0-9]+\.$/) {
+                            sub(/\.$/, "", $i)
+                            print $i
+                            exit
+                        }
+                    }
+                }
+            '
+    )
+    [ -n "$node_id" ] && wpctl set-default "$node_id" >/dev/null 2>&1
+}
+
+move_streams() {
+    pactl list short sink-inputs 2>/dev/null |
+        while read -r input_id _; do
+            pactl move-sink-input "$input_id" "$1" >/dev/null 2>&1 || true
+        done
+}
+
+use_sink() {
+    sink="$1"
+    pactl set-sink-mute "$sink" 0 >/dev/null 2>&1 || true
+    remember_wireplumber_default "$sink" || true
+    pactl set-default-sink "$sink" >/dev/null 2>&1 || return 1
+    move_streams "$sink"
+}
+
+select_sink() {
+    sink="$1"
+    sink_exists "$sink" || {
+        notify "Output is no longer available"
+        return 1
+    }
+    use_sink "$sink" || return 1
+    remember "sink" "$sink" "" || return 1
+    label=$(pactl -f json list sinks 2>/dev/null |
+        jq -r --arg sink "$sink" '[.[] | select(.name == $sink) | .description][0] // $sink' 2>/dev/null)
+    notify "Using $label"
+}
+
+select_card_port() {
+    card="$1"
+    port="$2"
+    row=$(output_rows | awk -F '\t' -v card="$card" -v port="$port" '
+        $2 == "card" && $3 == card && $5 == port { print; exit }
+    ')
+    [ -n "$row" ] || {
+        notify "Output is no longer available"
+        return 1
+    }
+    profile=$(printf '%s\n' "$row" | awk -F '\t' '{ print $4 }')
+    label=$(printf '%s\n' "$row" | awk -F '\t' '{ print $1 }')
+
+    sink=$(sink_for_card_port "$card" "$port")
+    if [ -z "$sink" ]; then
+        # Switch directly to the chosen profile, never through "off".
+        pactl set-card-profile "$card" "$profile" >/dev/null 2>&1 || return 1
+    fi
+
+    attempt=1
+    while [ "$attempt" -le 20 ]; do
+        sink=$(sink_for_card_port "$card" "$port")
+        if [ -n "$sink" ] && pactl set-sink-port "$sink" "$port" >/dev/null 2>&1; then
+            pactl suspend-sink "$sink" 0 >/dev/null 2>&1 || true
+            use_sink "$sink" || return 1
+            remember "card" "$card" "$port" || return 1
+            notify "Using $label"
+            return 0
+        fi
+        attempt=$((attempt + 1))
+        [ "$attempt" -le 20 ] && sleep 0.25
+    done
+    notify "$label is not available"
+    return 1
+}
+
+restore() {
+    [ -r "$STATE_FILE" ] || return 0
+    kind=
+    target=
+    port=
+    read -r kind target port <"$STATE_FILE" || return 0
+
+    case "$kind" in
+        card) select_card_port "$target" "$port" ;;
+        sink) select_sink "$target" ;;
+        bluetooth:*) select_sink "$(printf '%s\n' "$kind" | cut -d: -f2-)" ;;
+        # The old workstation-specific state is intentionally ignored. The
+        # current PipeWire default stays intact until an output is selected.
+        *) return 0 ;;
+    esac
+}
+
+menu() {
+    command -v wofi >/dev/null 2>&1 || {
+        notify "wofi is required for the output menu"
+        return 1
+    }
+
+    rows=$(output_rows)
+    [ -n "$rows" ] || {
+        notify "No audio outputs are available"
+        return 1
+    }
+    choice=$(printf '%s\n' "$rows" | cut -f1 |
+        wofi --dmenu --prompt "Audio output" --no-custom-entry 2>/dev/null) || return 0
+    row=$(printf '%s\n' "$rows" | awk -F '\t' -v choice="$choice" '$1 == choice { print; exit }')
+    [ -n "$row" ] || return 1
+
+    kind=$(printf '%s\n' "$row" | awk -F '\t' '{ print $2 }')
+    target=$(printf '%s\n' "$row" | awk -F '\t' '{ print $3 }')
+    port=$(printf '%s\n' "$row" | awk -F '\t' '{ print $5 }')
+    case "$kind" in
+        card) select_card_port "$target" "$port" ;;
+        sink) select_sink "$target" ;;
+        *) return 1 ;;
+    esac
+}
+
+case "${1:-}" in
+    list) output_rows | cut -f1 ;;
+    select-card) [ "$#" -eq 3 ] && select_card_port "$2" "$3" ;;
+    select-sink) [ "$#" -eq 2 ] && select_sink "$2" ;;
+    restore) restore ;;
+    menu) menu ;;
+    *)
+        printf 'Usage: %s {list|select-card CARD PORT|select-sink SINK|restore|menu}\n' "$0" >&2
+        exit 2
+        ;;
+esac

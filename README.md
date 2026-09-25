@@ -207,3 +207,28 @@ The `build/` directory is a compiled artifact and is git-ignored.
 | Update package lists | `./refresh-packages.sh` |
 | Clean junk (cache, orphans, logs) | `./cleanup.sh` |
 | Rebuild the lock screen | `ninja -C ~/.config/sway/lock-screen/build` |
+
+### Audio output recovery
+
+Click the Waybar volume module to choose from the outputs that PipeWire reports
+as currently available; right-click it to open `pavucontrol`. The menu reads
+card ports and sinks at runtime, so monitor, speaker, and Bluetooth names are
+not tied to this workstation. Unavailable ports are hidden. Selecting an output
+switches its card profile if needed, sets it as the default, and moves active
+streams. The selection is saved under `$XDG_STATE_HOME/sway/audio-output` (or
+`~/.local/state/sway/audio-output`).
+
+On a new machine, open the menu once to save a local preference. The old
+workstation-specific saved values (`lg`, `arzopa`, etc.) are ignored, leaving
+the current PipeWire default unchanged. To see the outputs available now:
+
+```sh
+~/.config/sway/scripts/audio-output list
+```
+
+The included Sway idle policy locks after 300 seconds but leaves displays
+powered. On the original LG DisplayPort setup, powering the display off could
+leave its audio silent; adjust this policy for your own hardware.
+
+See [`sway/scripts/audio-output`](sway/scripts/audio-output) for the menu and
+restore commands.

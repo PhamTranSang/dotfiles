@@ -1,40 +1,154 @@
 /* ============================================================
-   Chỉ đưa thanh TAB xuống ĐÁY cửa sổ Firefox (Firefox 153).
-   URL / address bar giữ nguyên ở TRÊN.
-   Bỏ hiệu ứng: xoá file này (hoặc comment hết) rồi restart.
+   Firefox chrome — Tokyo Night with a bottom tab bar.
+
+   Firefox 153's detach logic assumes a horizontal tab strip is at the top, so
+   bottom tabs intentionally use Move Tab > Move to New Window instead of DnD.
    ============================================================ */
 
 :root {
-  --uc-tabbar-height: 40px;                 /* chỉnh cao/thấp thanh tab ở đây */
+  --uc-tabbar-height: 40px;
+  --toolbar-bgcolor: #1a1b26 !important;
+  --toolbar-color: #c0caf5 !important;
+  --toolbar-field-background-color: #24283b !important;
+  --toolbar-field-color: #c0caf5 !important;
+  --toolbar-field-border-color: #414868 !important;
+  --toolbar-field-focus-background-color: #24283b !important;
+  --toolbar-field-focus-color: #c0caf5 !important;
+  --toolbar-field-focus-border-color: #7aa2f7 !important;
+  --lwt-accent-color: #1a1b26 !important;
+  --lwt-text-color: #c0caf5 !important;
+  --panel-background-color: #1a1b26 !important;
+  --panel-text-color: #c0caf5 !important;
+  --panel-border-color: #414868 !important;
+  --panel-separator-color: #414868 !important;
+  --button-hover-bgcolor: #292e42 !important;
+  --button-active-bgcolor: #24283b !important;
 }
 
-/* Thanh tab ghim cứng ở đáy cửa sổ */
+#navigator-toolbox,
+#TabsToolbar,
+#nav-bar,
+#PersonalToolbar {
+  background-color: #1a1b26 !important;
+  color: #c0caf5 !important;
+}
+
+/* Bookmarks toolbar */
+#PersonalToolbar {
+  border-top: 1px solid #24283b !important;
+  border-bottom: 1px solid #24283b !important;
+}
+
+/* Bottom tab bar. */
 #TabsToolbar {
   position: fixed !important;
+  inset-inline: 0 !important;
   bottom: 0 !important;
-  left: 0 !important;
   width: 100vw !important;
   height: var(--uc-tabbar-height) !important;
   z-index: 3 !important;
-  background-color: #1a1b26 !important;     /* khớp Tokyo Night */
 }
 
-/* Chừa chỗ ở đáy để trang web không bị thanh tab che */
 #browser,
 #customization-container {
   margin-bottom: var(--uc-tabbar-height) !important;
 }
 
-/* Thu gọn khoảng trống nơi thanh tab từng nằm ở trên */
 #titlebar {
   height: 0 !important;
   min-height: 0 !important;
 }
 
-/* Khi vào toàn màn hình — F11 (inFullscreen) hoặc video fullscreen như YouTube
-   (inDOMFullscreen) — ẩn thanh tab và bỏ chừa chỗ ở đáy để hình full thật sự.
-   Cần thiết vì position:fixed đưa thanh tab ra khỏi luồng nên nó không bị cơ
-   chế ẩn chrome mặc định của Firefox thu gọn. */
+#PlacesToolbarItems > .bookmark-item,
+#OtherBookmarks {
+  color: #c0caf5 !important;
+  border-radius: 6px !important;
+}
+
+#PlacesToolbarItems > .bookmark-item:hover,
+#OtherBookmarks:hover {
+  color: #7aa2f7 !important;
+  background-color: #292e42 !important;
+}
+
+#PlacesToolbarItems > .bookmark-item[open="true"],
+#OtherBookmarks[open="true"] {
+  color: #bb9af7 !important;
+  background-color: #24283b !important;
+}
+
+#PlacesToolbarItems toolbarseparator {
+  border-color: #414868 !important;
+}
+
+/* Bookmark folders, app menus, context menus and toolbar arrow panels.
+   Firefox 153 paints these inside the popup's shadow `content` part. */
+menupopup,
+panel {
+  color-scheme: dark !important;
+  --panel-background-color: #1a1b26 !important;
+  --panel-text-color: #c0caf5 !important;
+  --panel-border-color: #414868 !important;
+  --panel-separator-color: #414868 !important;
+  --text-color: #c0caf5 !important;
+  --text-color-deemphasized: #a9b1d6 !important;
+  --text-color-disabled: #565f89 !important;
+  --button-background-color-hover: #292e42 !important;
+  --button-background-color-active: #24283b !important;
+}
+
+menupopup::part(content),
+panel::part(content) {
+  color: #c0caf5 !important;
+  background: #1a1b26 !important;
+  border-color: #414868 !important;
+}
+
+menupopup > menu,
+menupopup > menuitem,
+menupopup > menucaption {
+  color: #c0caf5 !important;
+}
+
+menupopup > menu[_moz-menuactive]:not([disabled]),
+menupopup > menuitem[_moz-menuactive]:not([disabled]) {
+  color: #7aa2f7 !important;
+  background-color: #292e42 !important;
+}
+
+menupopup > menu[open="true"] {
+  color: #bb9af7 !important;
+  background-color: #24283b !important;
+}
+
+menupopup > menuseparator::before {
+  border-top-color: #414868 !important;
+}
+
+/* Address-bar autocomplete popup. */
+#urlbar[open] > .urlbarView > .urlbarView-body-outer,
+.urlbarView-body-inner {
+  background-color: #1a1b26 !important;
+  color: #c0caf5 !important;
+}
+
+.urlbarView-row[selected],
+.urlbarView-row:hover {
+  background-color: #292e42 !important;
+  color: #7aa2f7 !important;
+}
+
+.tabbrowser-tab[selected] .tab-background {
+  background-color: #24283b !important;
+  outline: 1px solid #7aa2f7 !important;
+  outline-offset: -1px !important;
+}
+
+.tabbrowser-tab:not([selected]):hover .tab-background {
+  background-color: #292e42 !important;
+}
+
+/* The fixed toolbar must be hidden explicitly in browser/video fullscreen. */
 :root[inFullscreen] #TabsToolbar,
 :root[inDOMFullscreen] #TabsToolbar {
   display: none !important;

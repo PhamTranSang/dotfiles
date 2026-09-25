@@ -107,7 +107,17 @@ fi
 # Home-level dotfiles.
 link_path "$SCRIPT_DIR/zsh/zshrc" "$HOME/.zshrc"
 
-find "$HOME/.config/sway/scripts" -type f -exec chmod +x {} \; 2>/dev/null || true
+find "$HOME/.config/sway/scripts" -type f ! -name '*.c' -exec chmod +x {} \; 2>/dev/null || true
+
+if [[ -f "$HOME/.config/sway/scripts/bluetooth-menu.c" ]]; then
+  if command -v cc >/dev/null 2>&1 && command -v pkg-config >/dev/null 2>&1 &&
+      pkg-config --exists gio-2.0; then
+    "$HOME/.config/sway/scripts/build-bluetooth-menu" ||
+      printf 'Bluetooth menu C build failed; the menu is unavailable until it builds.\n' >&2
+  else
+    printf 'Bluetooth menu unavailable: install cc, pkg-config, and gio-2.0, then build it.\n' >&2
+  fi
+fi
 
 if [[ -f "$HOME/.config/sway/lock-screen/meson.build" ]]; then
   if command -v meson >/dev/null 2>&1 && command -v ninja >/dev/null 2>&1; then

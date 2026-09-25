@@ -1,5 +1,7 @@
 alacritty
 base-devel
+bluez
+bluez-utils
 brightnessctl
 docker
 docker-compose
@@ -7,6 +9,7 @@ fcitx5-configtool
 firefox
 flameshot
 git
+glib2
 go
 grim
 gtklock
@@ -17,6 +20,7 @@ jq
 libva-intel-driver
 lightdm
 lightdm-gtk-greeter
+mako
 nano
 nautilus
 neovim

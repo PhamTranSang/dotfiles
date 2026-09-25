@@ -87,6 +87,7 @@ button:hover {
 #temperature,
 #backlight,
 #network,
+#custom-bluetooth,
 #pulseaudio,
 #tray,
 #mode,
@@ -114,7 +115,9 @@ button:hover {
 }
 
 #clock {
-  background: #2f3b48;
+  background: transparent;
+  padding: 0 10px;
+  color: #cfd8e3;
 }
 
 #pulseaudio {
@@ -133,6 +136,20 @@ button:hover {
 #network.disconnected {
   background: #6b2e32;
   color: #ffd7df;
+}
+
+#custom-bluetooth {
+  background: #24445a;
+}
+
+#custom-bluetooth.connected {
+  background: #1f5d42;
+}
+
+#custom-bluetooth.off,
+#custom-bluetooth.no-controller {
+  background: #2f3b48;
+  color: #b9c3cf;
 }
 
 #backlight {

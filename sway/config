@@ -42,7 +42,6 @@ set $lock ~/.config/sway/scripts/fun-lock
 
 exec swayidle -w \
          timeout 300 '$lock' \
-         timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
          before-sleep '$lock'
 
 ### Input configuration
@@ -167,6 +166,9 @@ exec swayidle -w \
 
     # Move focus to the parent container
     bindsym $mod+a focus parent
+
+    # Firefox Picture-in-Picture follows the active workspace.
+    for_window [app_id="firefox" title="^Picture-in-Picture$"] floating enable, sticky enable, resize set width 640 px height 360 px
 #
 # Scratchpad:
 #
@@ -230,3 +232,4 @@ bar {
 include /etc/sway/config.d/*
 
 exec --no-startup-id fcitx5 -d
+exec --no-startup-id mako --default-timeout=5000

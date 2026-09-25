@@ -18,12 +18,12 @@
     "idle_inhibitor",
     "pulseaudio",
     "network",
+    "custom/bluetooth",
     "backlight",
     "temperature",
     "battery",
     "custom/cpubar",
     "memory",
-    "clock",
     "tray",
     "custom/power"
   ],
@@ -80,7 +80,8 @@
       "default": "<span font_family='Symbols Nerd Font'></span>"
     },
     "scroll-step": 5,
-    "on-click": "pavucontrol",
+    "on-click": "~/.config/sway/scripts/audio-output menu",
+    "on-click-right": "pavucontrol",
     "tooltip-format": "{desc}"
   },
 
@@ -91,6 +92,15 @@
     "format-disconnected": " offline",
     "format-alt": "{ifname}: {ipaddr}/{cidr}",
     "tooltip-format": "{ifname} via {gwaddr}"
+  },
+
+  "custom/bluetooth": {
+    "exec": "sh ~/.config/sway/scripts/bluetooth-menu --waybar",
+    "return-type": "json",
+    "hide-empty-text": true,
+    "interval": 5,
+    "format": "{}",
+    "on-click": "sh ~/.config/sway/scripts/bluetooth-menu"
   },
 
   "backlight": {
@@ -144,13 +154,9 @@
     ]
   },
 
-  "clock": {
-    "format": " {:%H:%M}",
-    "tooltip": false
-  },
-
   "clock#date": {
-    "format": "{:%Y-%m-%d}",
+    "interval": 1,
+    "format": "{:%b %d  %H:%M:%S}",
     "tooltip": true,
     "tooltip-format": "<span size='large' weight='bold'>{:%A, %d %B %Y}</span>\n<span font='monospace' size='small'>{calendar}</span>",
     "calendar": {

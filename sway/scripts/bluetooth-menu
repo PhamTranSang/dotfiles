@@ -1,0 +1,14 @@
+#!/bin/sh
+script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+
+if [ -x "$script_dir/bluetooth-menu.bin" ]; then
+    exec "$script_dir/bluetooth-menu.bin" "$@"
+fi
+
+if [ "${1:-}" = "--waybar" ]; then
+    printf '%s\n' '{"text":""}'
+    exit 0
+fi
+
+printf 'Bluetooth menu binary is missing. Run: sh %s/build-bluetooth-menu\n' "$script_dir" >&2
+exit 1

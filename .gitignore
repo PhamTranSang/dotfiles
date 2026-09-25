@@ -1,5 +1,6 @@
 # Build artifacts (sway lock-screen meson/ninja)
 sway/lock-screen/build/
+sway/scripts/bluetooth-menu.bin
 
 # Editor / tool backup files
 *.bak
