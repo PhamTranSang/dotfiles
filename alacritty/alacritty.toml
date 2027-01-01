@@ -1,20 +1,17 @@
 [general]
+# The colors, which the app Settings writes.
+import = ["~/.config/sway/colors.toml"]
 live_config_reload = true
 
 [env]
 TERM = "xterm-256color"
 
 [window]
-opacity = 0.96
 blur = true
 decorations = "Full"
 dynamic_padding = true
 startup_mode = "Windowed"
 title = "Alacritty"
-
-[window.padding]
-x = 10
-y = 8
 
 [scrolling]
 history = 20000
@@ -69,63 +66,6 @@ post_processing = true
 mouse.enabled = true
 mouse.mods = "Control"
 binding = { key = "U", mods = "Control|Shift" }
-
-# ── Tokyo Night ───────────────────────────────────────────────────────────────
-[colors.primary]
-background = "#1a1b26"
-foreground = "#c0caf5"
-
-[colors.cursor]
-text = "#1a1b26"
-cursor = "#c0caf5"
-
-[colors.vi_mode_cursor]
-text = "#1a1b26"
-cursor = "#c0caf5"
-
-[colors.selection]
-text = "#c0caf5"
-background = "#283457"
-
-[colors.normal]
-black = "#15161e"
-red = "#f7768e"
-green = "#9ece6a"
-yellow = "#e0af68"
-blue = "#7aa2f7"
-magenta = "#bb9af7"
-cyan = "#7dcfff"
-white = "#a9b1d6"
-
-[colors.bright]
-black = "#414868"
-red = "#f7768e"
-green = "#9ece6a"
-yellow = "#e0af68"
-blue = "#7aa2f7"
-magenta = "#bb9af7"
-cyan = "#7dcfff"
-white = "#c0caf5"
-
-[[colors.indexed_colors]]
-index = 16
-color = "#ff9e64"
-
-[[colors.indexed_colors]]
-index = 17
-color = "#db4b4b"
-
-[colors.search.matches]
-foreground = "#1a1b26"
-background = "#a9b1d6"
-
-[colors.search.focused_match]
-foreground = "#1a1b26"
-background = "#ff9e64"
-
-[colors.footer_bar]
-foreground = "#c0caf5"
-background = "#1a1b26"
 
 [keyboard]
 bindings = [

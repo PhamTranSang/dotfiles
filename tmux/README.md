@@ -17,9 +17,7 @@ sudo pacman -S tmux
 ```
 
 The config lives at `~/.config/tmux/tmux.conf` (symlinked from this repo by
-`install-dotfiles.sh`). The Tokyo Night status bar uses Nerd Font icons, so also
-install `ttf-jetbrains-mono-nerd` — both are already tracked in
-`packages/native.txt`.
+`install-dotfiles.sh`). tmux is already tracked in `packages/native.txt`.
 
 Start it with `tmux`. The config loads automatically.
 
@@ -166,6 +164,7 @@ Everything else is stock tmux; this config changes:
 - **Mouse** on; **vi** keys in copy mode; copy piped to **`wl-copy`**
 - Windows/panes indexed from **1**, auto-renumbered
 - 50k-line scrollback, faster escape time, focus events, true color
-- **Tokyo Night** status bar (bottom), matching the Alacritty theme
+- Status bar at the bottom in the colors of the terminal; the theme comes from
+  the app Settings (**Appearance**)
 
 For the exact settings, read [`tmux.conf`](./tmux.conf) — it's commented.
