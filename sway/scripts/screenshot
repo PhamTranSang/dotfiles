@@ -1,0 +1,25 @@
+#!/bin/sh
+# Save a screenshot to ~/Pictures/Screenshots.
+#   screenshot region   select the area first
+#   screenshot full     all monitors
+set -eu
+
+case "${1:-}" in
+  region)
+    geometry="$(slurp)" || exit 0
+    [ -n "$geometry" ] || exit 0
+    set -- -g "$geometry"
+    ;;
+  full) set -- ;;
+  *)
+    printf 'Usage: %s {region|full}\n' "$0" >&2
+    exit 2
+    ;;
+esac
+
+dir="$HOME/Pictures/Screenshots"
+mkdir -p "$dir"
+
+file="$dir/screenshot-$(date +%Y-%m-%d-%H%M%S).png"
+grim "$@" "$file"
+notify-send "Screenshot saved" "$file"

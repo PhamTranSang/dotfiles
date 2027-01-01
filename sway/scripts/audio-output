@@ -182,45 +182,14 @@ restore() {
     esac
 }
 
-menu() {
-    command -v wofi >/dev/null 2>&1 || {
-        notify "wofi is required for the output menu"
-        return 1
-    }
-
-    rows=$(output_rows)
-    [ -n "$rows" ] || {
-        notify "No audio outputs are available"
-        return 1
-    }
-    # See app-menu.
-    style="${XDG_RUNTIME_DIR:-/tmp}/wofi.css"
-    config="${XDG_CONFIG_HOME:-$HOME/.config}"
-    cat "$config/sway/colors.css" "$config/wofi/style.css" >"$style"
-    choice=$(printf '%s\n' "$rows" | cut -f1 |
-        wofi --dmenu --style "$style" --prompt "Audio output" --no-custom-entry 2>/dev/null) || return 0
-    row=$(printf '%s\n' "$rows" | awk -F '\t' -v choice="$choice" '$1 == choice { print; exit }')
-    [ -n "$row" ] || return 1
-
-    kind=$(printf '%s\n' "$row" | awk -F '\t' '{ print $2 }')
-    target=$(printf '%s\n' "$row" | awk -F '\t' '{ print $3 }')
-    port=$(printf '%s\n' "$row" | awk -F '\t' '{ print $5 }')
-    case "$kind" in
-        card) select_card_port "$target" "$port" ;;
-        sink) select_sink "$target" ;;
-        *) return 1 ;;
-    esac
-}
-
 case "${1:-}" in
     list) output_rows | cut -f1 ;;
     rows) output_rows ;;
     select-card) [ "$#" -eq 3 ] && select_card_port "$2" "$3" ;;
     select-sink) [ "$#" -eq 2 ] && select_sink "$2" ;;
     restore) restore ;;
-    menu) menu ;;
     *)
-        printf 'Usage: %s {list|rows|select-card CARD PORT|select-sink SINK|restore|menu}\n' "$0" >&2
+        printf 'Usage: %s {list|rows|select-card CARD PORT|select-sink SINK|restore}\n' "$0" >&2
         exit 2
         ;;
 esac

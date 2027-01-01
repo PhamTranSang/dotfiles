@@ -1,0 +1,2 @@
+# Add ~/.cargo/bin to PATH. Only rustup creates this file; pacman's rust does not.
+[ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"

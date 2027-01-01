@@ -16,3 +16,8 @@ pacman -Qqem | filter > "$SCRIPT_DIR/packages/aur.txt"
 
 printf 'Updated %s\n' "$SCRIPT_DIR/packages/native.txt"
 printf 'Updated %s\n' "$SCRIPT_DIR/packages/aur.txt"
+
+if command -v code >/dev/null 2>&1; then
+  code --list-extensions > "$SCRIPT_DIR/vscode/extensions.txt"
+  printf 'Updated %s\n' "$SCRIPT_DIR/vscode/extensions.txt"
+fi

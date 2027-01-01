@@ -4,15 +4,12 @@
   "workbench.navigationControl.enabled": false,
   "window.commandCenter": false,
 
-  // ==========================================
-  // 2. TRÌNH SOẠN THẢO (Editor & Font)
-  // ==========================================
   "editor.fontFamily": "'JetBrains Mono'",
   "editor.renderWhitespace": "boundary",
   "editor.trimAutoWhitespace": true,
   "files.trimTrailingWhitespace": true,
 
-  // Tắt Sticky Scroll toàn diện (Editor, Explorer, Terminal, Chat)
+  // Turn off Sticky Scroll (Editor, Explorer, Terminal, Chat)
   "editor.stickyScroll.enabled": false,
   "editor.stickyScroll.scrollWithEditor": false,
   "workbench.tree.enableStickyScroll": false,
@@ -20,7 +17,7 @@
   "chat.experimental.stickyScroll.enabled": false,
 
   // ==========================================
-  // 3. QUẢN LÝ FILE, GIT & TERMINAL
+  // 3. FILES, GIT & TERMINAL
   // ==========================================
   "explorer.confirmDragAndDrop": false,
   "explorer.confirmDelete": false,
@@ -29,12 +26,12 @@
   "terminal.integrated.initialHint": false,
 
   // ==========================================
-  // 4. CÔNG CỤ AI (Claude Code & Copilot)
+  // 4. AI TOOLS (Claude Code & Copilot)
   // ==========================================
   "claudeCode.preferredLocation": "panel",
   "claudeCode.hideOnboarding": true,
 
-  // Tắt GitHub Copilot & Chat Sign-in
+  // Turn off GitHub Copilot & Chat Sign-in
   "github.copilot.enable": {
     "*": false
   },
@@ -42,7 +39,7 @@
   "chat.titleBar.signIn.enabled": false,
 
   // ==========================================
-  // 5. CẤU HÌNH THEO NGÔN NGỮ (Language Specific)
+  // 5. LANGUAGE-SPECIFIC SETTINGS
   // ==========================================
   // --- Go ---
   "[go]": {
@@ -110,10 +107,10 @@
 
   // --- Rust & C/C++ Build ---
   "terminal.integrated.env.linux": {
-    "PATH": "/home/stran/.cargo/bin:${env:PATH}"
+    "PATH": "${env:HOME}/.cargo/bin:${env:PATH}"
   },
   "lldb.launch.env": {
-    "PATH": "/home/stran/.cargo/bin:${env:PATH}"
+    "PATH": "${env:HOME}/.cargo/bin:${env:PATH}"
   },
   // rust-analyzer does not expand ${env:PATH} inside PATH itself, and without
   // /usr/bin Cargo finds neither cc nor pkg-config. So list the directories.
@@ -123,7 +120,7 @@
   "makefile.configureOnOpen": true,
 
   // ==========================================
-  // 6. HỆ THỐNG & TELEMETRY
+  // 6. SYSTEM & TELEMETRY
   // ==========================================
   "redhat.telemetry.enabled": true,
   "claudeCode.newLook": true,

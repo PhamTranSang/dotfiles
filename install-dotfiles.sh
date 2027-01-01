@@ -62,6 +62,7 @@ copy_file() {
 # Config folders symlinked into ~/.config/<app>.
 symlink_dirs=(
   alacritty
+  fcitx5
   fontconfig
   mako
   nvim
@@ -109,6 +110,8 @@ if [[ -d "$HOME/.mozilla/firefox" ]]; then
 fi
 
 # Home-level dotfiles.
+link_path "$SCRIPT_DIR/zsh/zprofile" "$HOME/.zprofile"
+link_path "$SCRIPT_DIR/zsh/zshenv" "$HOME/.zshenv"
 link_path "$SCRIPT_DIR/zsh/zshrc" "$HOME/.zshrc"
 
 find "$HOME/.config/sway/scripts" -type f -exec chmod +x {} \; 2>/dev/null || true

@@ -4,6 +4,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 NATIVE_PACKAGES="$SCRIPT_DIR/packages/native.txt"
 AUR_PACKAGES="$SCRIPT_DIR/packages/aur.txt"
+VSCODE_EXTENSIONS="$SCRIPT_DIR/vscode/extensions.txt"
 
 log() {
   printf '\n==> %s\n' "$*"
@@ -60,6 +61,41 @@ install_aur_packages() {
   fi
 }
 
+# zsh/zshrc loads it. Cloned as in its README, because its installer would
+# replace ~/.zshrc.
+install_oh_my_zsh() {
+  if [[ -d "$HOME/.oh-my-zsh" ]]; then
+    return
+  fi
+
+  log "Installing Oh My Zsh"
+  git clone https://github.com/ohmyzsh/ohmyzsh.git "$HOME/.oh-my-zsh"
+}
+
+use_zsh() {
+  if [[ "$(getent passwd "$(id -un)" | cut -d: -f7)" == */zsh ]]; then
+    return
+  fi
+
+  log "Making zsh the login shell"
+  sudo chsh -s /usr/bin/zsh "$(id -un)"
+}
+
+install_vscode_extensions() {
+  if ! command -v code >/dev/null 2>&1 || [[ ! -f "$VSCODE_EXTENSIONS" ]]; then
+    return
+  fi
+
+  log "Installing VS Code extensions"
+  local extensions extension
+  mapfile -t extensions < "$VSCODE_EXTENSIONS"
+  for extension in "${extensions[@]}"; do
+    # One that is gone from the marketplace must not stop the others.
+    code --install-extension "$extension" ||
+      printf 'Could not install the VS Code extension %s\n' "$extension" >&2
+  done
+}
+
 enable_services() {
   log "Enabling common services"
   sudo systemctl enable NetworkManager.service
@@ -70,6 +106,8 @@ enable_services() {
   sudo systemctl enable docker.service
   sudo systemctl enable ufw.service
   sudo systemctl enable fstrim.timer
+  # Vietnamese input, see https://lotusinputmethod.github.io/
+  sudo systemctl enable "fcitx5-lotus-server@$(id -un).service"
 }
 
 main() {
@@ -79,6 +117,9 @@ main() {
   install_build_deps
   install_yay_if_missing
   install_aur_packages
+  install_oh_my_zsh
+  use_zsh
+  install_vscode_extensions
 
   if [[ "${ENABLE_SERVICES:-1}" == "1" ]]; then
     enable_services
