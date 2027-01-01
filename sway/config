@@ -5,6 +5,7 @@
 # Read `man 5 sway` for a complete reference.
 
 default_border pixel 2
+hide_edge_borders --i3 smart
 
 ### Variables
 #
@@ -17,8 +18,8 @@ set $up k
 set $right l
 # Your preferred terminal emulator
 set $term alacritty
-# Your preferred application launcher
-set $menu wofi
+# Your preferred application launcher; a second press closes it
+set $menu ~/.config/sway/scripts/app-menu
 
 # Make Wayland/Sway session variables visible to DBus-launched apps and portals.
 exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway XDG_SESSION_DESKTOP=sway
@@ -28,21 +29,27 @@ exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DE
 # Apply the best wallpaper for each monitor aspect ratio.
 exec_always ~/.config/sway/scripts/sway-auto-wallpaper
 #
-# Example configuration:
-#
-#   output HDMI-A-1 resolution 1920x1080 position 1920,0
-#
-# You can get the names of your outputs by running: swaymsg -t get_outputs
-output DP-1 mode 2056x1080 position 0 0
-output HDMI-A-1 mode 1920x1080 position 320 1080
+# The app Settings writes monitors, wallpapers, mouse, keyboard and startup apps
+# into this file.
+include settings.conf
 
 ### Idle configuration
 #
 set $lock ~/.config/sway/scripts/fun-lock
 
-exec swayidle -w \
-         timeout 300 '$lock' \
-         before-sleep '$lock'
+# Locks after some minutes, also before the computer sleeps. Waits while sound
+# is playing. The times are in settings.conf.
+exec_always ~/.config/sway/scripts/idle
+
+# Do not auto-lock while a visible window is fullscreen (video, games).
+for_window [all] inhibit_idle fullscreen
+
+# Waits without a window, so that the menus of Waybar open at once.
+exec ~/.local/bin/quick-panel hidden
+
+# Settings and Task Manager, from apps/.
+for_window [app_id="local.dotfiles.Settings"] floating enable
+for_window [app_id="local.dotfiles.TaskManager"] floating enable
 
 ### Input configuration
 #
@@ -87,6 +94,9 @@ exec swayidle -w \
 
     # Lock the session
     bindsym $mod+Shift+x exec $lock
+
+    # Task manager; the same keys close it
+    bindsym Ctrl+Shift+Escape exec ~/.local/bin/task-manager
 
     # Exit sway (logs you out of your Wayland session)
     bindsym $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
@@ -230,6 +240,3 @@ bar {
 }
 
 include /etc/sway/config.d/*
-
-exec --no-startup-id fcitx5 -d
-exec --no-startup-id mako --default-timeout=5000

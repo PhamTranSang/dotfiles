@@ -1,0 +1,19 @@
+/* The colors of Graphite, the theme of the file manager Maia. Only without
+   sway/colors.css, which the app Settings writes; see themes.rs there. */
+@define-color ground    #191919;
+@define-color list      #252526;
+@define-color raised    #2f2f31;
+@define-color hover     #333336;
+@define-color chosen    #3a3d41;
+@define-color line      #343436;
+@define-color text      #e8e8e8;
+@define-color quiet     #a0a0a4;
+@define-color faint     #6f6f74;
+@define-color accent    #f0a040;
+@define-color on_accent #1b1206;
+@define-color warning   #f2d15c;
+@define-color danger    #ff6b6b;
+@define-color blue      #7fb7e6;
+@define-color green     #a9c97c;
+@define-color purple    #c79bec;
+@define-color teal      #6fc7b8;

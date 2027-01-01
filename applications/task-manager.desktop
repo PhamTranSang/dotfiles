@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Task Manager
+Comment=Apps, processes and the load of the machine
+Exec=sh -c "exec ~/.local/bin/task-manager"
+Icon=utilities-system-monitor
+Categories=System;Monitor;
+Keywords=process;cpu;memory;htop;kill;
+StartupNotify=false

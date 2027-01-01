@@ -1,0 +1,193 @@
+/* Sidebar */
+.side > .section {
+  margin: 20px 10px 6px;
+}
+.meter {
+  padding: 6px 10px;
+}
+progressbar.memory progress {
+  background: @blue;
+}
+progressbar.disk progress {
+  background: @green;
+}
+
+/* Tables */
+columnview {
+  background: none;
+  color: @text;
+  margin: 0 8px;
+}
+columnview > header {
+  background: none;
+}
+columnview > header > button {
+  padding: 6px 10px;
+  border: none;
+  border-bottom: 1px solid @line;
+  border-radius: 0;
+  box-shadow: none;
+  background: none;
+  color: @quiet;
+  font-weight: 400;
+}
+columnview > header > button * {
+  font-size: 12px;
+}
+columnview > header > button:hover {
+  color: @text;
+  background: @raised;
+}
+columnview > listview {
+  background: none;
+  padding: 0 0 6px;
+}
+columnview > listview > header {
+  padding: 0;
+  background: none;
+}
+columnview .section {
+  padding: 13px 10px 5px;
+  color: @quiet;
+  font-size: 12px;
+  font-weight: 600;
+}
+columnview row {
+  background: none;
+  border-radius: 6px;
+}
+columnview row:hover {
+  background: @hover;
+}
+columnview row:selected {
+  background: @chosen;
+  color: @text;
+}
+columnview row:focus-visible {
+  outline: 1px solid @accent;
+  outline-offset: -1px;
+}
+columnview row > cell {
+  padding: 0;
+  border: none;
+}
+.name {
+  padding: 4px 4px 4px 0;
+}
+.count {
+  padding: 0 6px;
+  border-radius: 8px;
+  background: @raised;
+  color: @quiet;
+  font-size: 11px;
+}
+treeexpander {
+  padding-left: 6px;
+}
+treeexpander.flat {
+  padding-left: 10px;
+}
+/* As wide with an arrow as without one. */
+treeexpander expander,
+treeexpander indent {
+  min-width: 16px;
+  min-height: 16px;
+  margin: 0;
+  padding: 0;
+}
+treeexpander expander {
+  color: @quiet;
+  margin-right: 4px;
+}
+treeexpander indent {
+  margin-right: 4px;
+}
+.value {
+  padding: 4px 10px;
+  color: alpha(@text, 0.88);
+  font-size: 12px;
+  font-feature-settings: "tnum";
+}
+.heat1 {
+  background: alpha(@accent, 0.06);
+}
+.heat2 {
+  background: alpha(@accent, 0.14);
+}
+.heat3 {
+  background: alpha(@accent, 0.26);
+  color: @text;
+}
+.heat4 {
+  background: alpha(@accent, 0.42);
+  color: @text;
+}
+
+/* Performance */
+.parts {
+  background: none;
+  padding: 8px;
+  min-width: 190px;
+  border-right: 1px solid @line;
+}
+.parts row {
+  padding: 8px 9px;
+  margin-bottom: 2px;
+  border-radius: 8px;
+}
+.parts row:hover {
+  background: @hover;
+}
+.parts row:selected {
+  background: @raised;
+  color: @text;
+}
+.parts row:focus-visible {
+  outline: 1px solid @accent;
+  outline-offset: -1px;
+}
+.part {
+  font-weight: 600;
+}
+.small-chart {
+  border: 1px solid alpha(currentColor, 0.45);
+  border-radius: 4px;
+}
+.large-chart {
+  border: 1px solid alpha(currentColor, 0.35);
+  border-radius: 7px;
+  background: alpha(@ground, 0.55);
+}
+.cpu {
+  color: @accent;
+}
+.memory {
+  color: @blue;
+}
+.disk {
+  color: @green;
+}
+.network {
+  color: @purple;
+}
+.gpu {
+  color: @teal;
+}
+.part-page {
+  padding: 16px 20px 18px;
+}
+.part-page .title {
+  font-size: 20px;
+}
+.headline {
+  font-size: 15px;
+  color: @quiet;
+}
+.fact {
+  color: @quiet;
+  font-size: 12px;
+}
+.fact-value {
+  font-size: 16px;
+  font-weight: 500;
+}

@@ -1,0 +1,29 @@
+[workspace]
+resolver = "3"
+members = ["kit", "devices", "quick-panel", "settings", "task-manager", "lock-screen", "login-screen"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace.dependencies]
+kit = { path = "kit" }
+devices = { path = "devices" }
+lock-screen = { path = "lock-screen" }
+gtk = { package = "gtk4", version = "0.11", features = ["v4_12"] }
+gtk4-layer-shell = "0.9"
+gtk4-session-lock = "0.5"
+pam-client2 = { version = "0.5", default-features = false }
+rustix = { version = "1", features = ["fs", "process"] }
+serde_json = "1"
+
+[profile.release]
+lto = "thin"
+strip = true
+
+# For the lock screen and the login screen: a bug ends the process at once, and
+# the script around it starts a simple replacement.
+[profile.screen]
+inherits = "release"
+panic = "abort"

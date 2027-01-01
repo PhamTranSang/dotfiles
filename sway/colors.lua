@@ -1,0 +1,22 @@
+-- Graphite. Written by the app Settings, for nvim/lua/theme.lua.
+return {
+  id = "graphite",
+  ground = "#191919",
+  list = "#252526",
+  raised = "#2f2f31",
+  hover = "#333336",
+  chosen = "#3a3d41",
+  line = "#343436",
+  text = "#e8e8e8",
+  quiet = "#a0a0a4",
+  accent = "#f0a040",
+  warning = "#f2d15c",
+  danger = "#ff6b6b",
+  blue = "#7fb7e6",
+  green = "#a9c97c",
+  purple = "#c79bec",
+  teal = "#6fc7b8",
+  editor = "#1e1e1e",
+  editor_text = "#cccccc",
+  terminal = { "#000000", "#cd3131", "#0dbc79", "#e5e510", "#2472c8", "#bc3fbc", "#11a8cd", "#e5e5e5", "#666666", "#f14c4c", "#23d18b", "#f5f543", "#3b8eea", "#d670d6", "#29b8db", "#e5e5e5" },
+}

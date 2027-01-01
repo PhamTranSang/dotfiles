@@ -1,88 +1,73 @@
+/* The colors come from the app Settings: sway/scripts/app-menu puts its file
+   sway/colors.css before this one. */
+
 * {
-  font-family: "Symbols Nerd Font", FontAwesome, Roboto, Helvetica, Arial, sans-serif;
+  font-family: "Adwaita Sans", "Symbols Nerd Font", sans-serif;
   font-size: 13px;
 }
 
 #window {
-  margin: 0;
-  border: 1px solid rgba(138, 180, 248, 0.35);
-  border-radius: 8px;
-  background-color: rgba(18, 24, 31, 0.97);
-  color: #e8edf2;
+  border: 1px solid @chosen;
+  border-radius: 12px;
+  /* Not fully opaque: otherwise the corners outside the radius turn black. */
+  background-color: alpha(@ground, 0.98);
+  color: @text;
 }
 
 #outer-box {
-  margin: 0;
   padding: 12px;
-  background-color: transparent;
 }
 
 #input {
   min-height: 38px;
-  margin: 0 0 10px 0;
+  margin-bottom: 10px;
   padding: 0 12px;
-  border: 1px solid rgba(232, 237, 242, 0.08);
-  border-radius: 6px;
-  background-color: rgba(28, 36, 45, 0.96);
-  color: #e8edf2;
-  selection-background-color: #8ab4f8;
-  selection-color: #10151c;
-}
-
-#input:focus {
-  border-color: rgba(138, 180, 248, 0.75);
+  border: 1px solid @chosen;
+  border-radius: 8px;
+  background-color: @list;
+  color: @text;
   box-shadow: none;
 }
 
-#scroll {
-  margin: 0;
-  background-color: transparent;
+#input:focus {
+  border-color: @accent;
 }
 
-#inner-box {
-  margin: 0;
+#input selection {
+  background-color: alpha(@accent, 0.4);
+  color: @text;
+}
+
+#scroll,
+#inner-box,
+#expander-box {
   background-color: transparent;
 }
 
 #entry {
-  min-height: 40px;
-  margin: 2px 0;
-  padding: 7px 10px;
-  border-radius: 6px;
-  background-color: transparent;
-  color: #cfd8e3;
-}
-
-#entry:selected {
-  background-color: #8ab4f8;
-  color: #10151c;
-}
-
-#entry:drop(active) {
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  outline: none;
   background-color: transparent;
 }
 
 #entry:hover {
-  background-color: rgba(138, 180, 248, 0.14);
+  background-color: @list;
 }
 
-#entry:selected:hover {
-  background-color: #8ab4f8;
+#entry:selected {
+  background-color: @raised;
 }
 
 #img {
-  margin-right: 10px;
+  margin-right: 12px;
 }
 
 #text {
-  color: #cfd8e3;
-  font-weight: 500;
+  color: @text;
 }
 
 #text:selected {
-  color: #10151c;
-}
-
-#expander-box {
-  background-color: transparent;
+  color: @accent;
 }

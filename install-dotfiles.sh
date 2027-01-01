@@ -63,16 +63,20 @@ copy_file() {
 symlink_dirs=(
   alacritty
   fontconfig
+  mako
+  nvim
   sway
   tmux
   waybar
-  wlogout
   wofi
 )
 
 for dir in "${symlink_dirs[@]}"; do
   link_path "$SCRIPT_DIR/$dir" "$HOME/.config/$dir"
 done
+
+# VS Code keeps its caches next to its settings, so link only the file.
+link_path "$SCRIPT_DIR/vscode/settings.json" "$HOME/.config/Code/User/settings.json"
 
 # flameshot rewrites flameshot.ini at runtime, so keep it a plain copy to avoid
 # polluting the repo. Update it manually when you change a setting.
@@ -107,33 +111,14 @@ fi
 # Home-level dotfiles.
 link_path "$SCRIPT_DIR/zsh/zshrc" "$HOME/.zshrc"
 
-find "$HOME/.config/sway/scripts" -type f ! -name '*.c' -exec chmod +x {} \; 2>/dev/null || true
+find "$HOME/.config/sway/scripts" -type f -exec chmod +x {} \; 2>/dev/null || true
 
-if [[ -f "$HOME/.config/sway/scripts/bluetooth-menu.c" ]]; then
-  if command -v cc >/dev/null 2>&1 && command -v pkg-config >/dev/null 2>&1 &&
-      pkg-config --exists gio-2.0; then
-    "$HOME/.config/sway/scripts/build-bluetooth-menu" ||
-      printf 'Bluetooth menu C build failed; the menu is unavailable until it builds.\n' >&2
-  else
-    printf 'Bluetooth menu unavailable: install cc, pkg-config, and gio-2.0, then build it.\n' >&2
-  fi
-fi
+# Until the lock screen is built, fun-lock uses gtklock.
+"$SCRIPT_DIR/apps/install.sh" ||
+  printf 'Some apps are missing or old; run apps/install.sh again later.\n' >&2
 
-if [[ -f "$HOME/.config/sway/lock-screen/meson.build" ]]; then
-  if command -v meson >/dev/null 2>&1 && command -v ninja >/dev/null 2>&1; then
-    (
-      cd "$HOME/.config/sway/lock-screen"
-      if [[ ! -d build ]]; then
-        meson setup build
-      else
-        meson setup build --reconfigure
-      fi
-      ninja -C build
-    )
-  else
-    printf "Skipping Sway lock-screen module build: meson or ninja is missing.\n" >&2
-  fi
-fi
+# The colors, and the mouse pointer if it has another color than it came with.
+"$HOME/.local/bin/settings" restore || true
 
 # --- Apply changes to the running system --------------------------------------
 # Refresh the font cache so fontconfig changes take effect.

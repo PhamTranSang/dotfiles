@@ -1,0 +1,19 @@
+#!/bin/sh
+# Run by greetd as the user "greeter": greeter USER
+# Shows the login screen in a sway of its own, or a text login if that fails.
+
+export LOGIN_USER="$1"
+export LOGIN_FILES="${0%/*}"
+done="${XDG_RUNTIME_DIR:=/tmp}/login-done"
+export XDG_RUNTIME_DIR LOGIN_DONE="$done"
+rm -f "$done"
+
+# No services to wait for, no input method, and nowhere to keep a cache.
+DBUS_SESSION_BUS_ADDRESS=unix:path=/dev/null \
+  GTK_A11Y=none GTK_IM_MODULE=gtk-im-context-simple GSK_RENDERER=cairo \
+  XDG_CACHE_HOME="$XDG_RUNTIME_DIR" \
+  sway --config "$LOGIN_FILES/sway.conf" 2>&1 | systemd-cat --identifier=login-screen
+
+[ -e "$done" ] && exit
+echo "The login screen failed, see: journalctl -t login-screen"
+exec agreety --cmd "$LOGIN_FILES/session"

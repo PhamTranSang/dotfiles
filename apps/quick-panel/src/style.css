@@ -1,0 +1,133 @@
+window {
+  background: transparent;
+}
+/* GTK shows nothing for a fully transparent window, and then it gets no clicks. */
+window.cover {
+  background: rgba(0, 0, 0, 0.01);
+}
+
+.panel {
+  padding: 9px;
+  border: 1px solid @chosen;
+  border-radius: 13px;
+  background: @ground;
+  color: @text;
+}
+
+/* Power menu */
+window.dimmed {
+  background: rgba(10, 10, 10, 0.78);
+}
+button.tile {
+  min-width: 128px;
+  min-height: 136px;
+  padding: 0;
+  border: 1px solid @chosen;
+  border-radius: 14px;
+  background: @list;
+  transition:
+    background 120ms ease,
+    border-color 120ms ease;
+}
+/* Needed: without a transition, GTK 4.22 keeps the old color when focus moves. */
+button.tile label {
+  transition: color 120ms ease;
+}
+button.tile .glyph {
+  font-family: "Symbols Nerd Font";
+  font-size: 38px;
+}
+button.tile .name {
+  font-size: 14px;
+}
+button.tile .key {
+  color: @quiet;
+  font-size: 11px;
+}
+button.tile:focus {
+  outline: none;
+  border-color: @accent;
+  background: @raised;
+}
+button.tile:focus .glyph {
+  color: @accent;
+}
+button.tile.shutdown:focus {
+  border-color: @danger;
+}
+button.tile.shutdown:focus .glyph {
+  color: @danger;
+}
+button.tile:active {
+  background: @chosen;
+}
+
+/* Calendar */
+.calendar > box:first-child {
+  padding: 4px 6px 0;
+}
+.calendar .card {
+  padding: 8px 6px;
+}
+.calendar .month {
+  padding-left: 6px;
+}
+.calendar .weekday {
+  color: @accent;
+  font-size: 14px;
+  font-weight: 600;
+}
+.calendar .date {
+  font-size: 22px;
+  font-weight: 600;
+}
+.calendar .month {
+  font-size: 14px;
+  font-weight: 600;
+}
+.calendar button.arrow {
+  padding: 4px 6px;
+}
+.day {
+  min-width: 38px;
+  min-height: 40px;
+  border-radius: 8px;
+}
+.day .lunar {
+  font-size: 10px;
+  font-weight: 400;
+  opacity: 0.6;
+}
+.day .moon {
+  color: @accent;
+  opacity: 1;
+}
+.day.weekend {
+  color: @quiet;
+}
+.day.other {
+  color: @faint;
+}
+.day.other .moon {
+  opacity: 0.45;
+}
+.day.head {
+  min-height: 24px;
+  color: @quiet;
+  font-size: 11px;
+  font-weight: 600;
+}
+.day.week {
+  color: @accent;
+  font-size: 11px;
+  opacity: 0.6;
+}
+.day.today {
+  background: @accent;
+  color: @on_accent;
+  font-weight: 600;
+}
+.day.today .lunar {
+  color: @on_accent;
+  opacity: 0.85;
+}

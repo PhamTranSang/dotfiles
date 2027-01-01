@@ -1,0 +1,8 @@
+#!/bin/sh
+# Opens or closes a menu of apps/quick-panel: panel, calendar or power.
+# The process that waits since login does it at once; without one, start it.
+menu=${1:-panel}
+busctl --user --quiet --auto-start=no --timeout=2 call \
+  local.dotfiles.QuickPanel /local/dotfiles/QuickPanel \
+  org.freedesktop.Application ActivateAction 'sava{sv}' "$menu" 0 0 2>/dev/null ||
+  exec setsid -f "$HOME/.local/bin/quick-panel" "$menu"

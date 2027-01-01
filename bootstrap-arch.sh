@@ -29,11 +29,11 @@ install_native_packages() {
 }
 
 install_build_deps() {
-  # Build toolchain for the Sway lock-screen module compiled by
-  # install-dotfiles.sh. These are pulled in as dependencies on this machine,
-  # so they are not tracked in native.txt; install them explicitly here.
-  log "Installing build dependencies for the Sway lock-screen module"
-  sudo pacman -S --needed meson ninja gcc
+  # install-dotfiles.sh builds the lock screen and the quick panel. Rust is not
+  # tracked in native.txt, because it may also come from rustup.
+  log "Installing build dependencies for the lock screen and the quick panel"
+  sudo pacman -S --needed gcc pkgconf
+  command -v cargo >/dev/null 2>&1 || sudo pacman -S --needed rust
 }
 
 install_yay_if_missing() {
@@ -64,7 +64,9 @@ enable_services() {
   log "Enabling common services"
   sudo systemctl enable NetworkManager.service
   sudo systemctl enable seatd.service
-  sudo systemctl enable lightdm.service
+  # install-login-screen.sh replaces LightDM by greetd.
+  systemctl is-enabled --quiet greetd.service 2>/dev/null ||
+    sudo systemctl enable lightdm.service
   sudo systemctl enable docker.service
   sudo systemctl enable ufw.service
   sudo systemctl enable fstrim.timer

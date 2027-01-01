@@ -34,4 +34,4 @@ class="normal"
 [ "$cpu" -ge 85 ] && class="critical"
 
 mo="<span font_family='JetBrains Mono'>"; mc="</span>"
-printf '{"text":" %s%s%s","tooltip":"CPU: %d%%","class":"%s"}\n' "$mo" "$hist" "$mc" "$cpu" "$class"
+printf '{"text":"  %s%s%s","tooltip":"CPU: %d%%","class":"%s"}\n' "$mo" "$hist" "$mc" "$cpu" "$class"

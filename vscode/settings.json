@@ -1,0 +1,137 @@
+{
+  "workbench.startupEditor": "none",
+  "workbench.experimental.modernUI": true,
+  "workbench.navigationControl.enabled": false,
+  "window.commandCenter": false,
+
+  // ==========================================
+  // 2. TRÌNH SOẠN THẢO (Editor & Font)
+  // ==========================================
+  "editor.fontFamily": "'JetBrains Mono'",
+  "editor.renderWhitespace": "boundary",
+  "editor.trimAutoWhitespace": true,
+  "files.trimTrailingWhitespace": true,
+
+  // Tắt Sticky Scroll toàn diện (Editor, Explorer, Terminal, Chat)
+  "editor.stickyScroll.enabled": false,
+  "editor.stickyScroll.scrollWithEditor": false,
+  "workbench.tree.enableStickyScroll": false,
+  "terminal.integrated.stickyScroll.enabled": false,
+  "chat.experimental.stickyScroll.enabled": false,
+
+  // ==========================================
+  // 3. QUẢN LÝ FILE, GIT & TERMINAL
+  // ==========================================
+  "explorer.confirmDragAndDrop": false,
+  "explorer.confirmDelete": false,
+  "git.autofetch": true,
+  "git.openRepositoryInParentFolders": "always",
+  "terminal.integrated.initialHint": false,
+
+  // ==========================================
+  // 4. CÔNG CỤ AI (Claude Code & Copilot)
+  // ==========================================
+  "claudeCode.preferredLocation": "panel",
+  "claudeCode.hideOnboarding": true,
+
+  // Tắt GitHub Copilot & Chat Sign-in
+  "github.copilot.enable": {
+    "*": false
+  },
+  "github.copilot.nextEditSuggestions.enabled": false,
+  "chat.titleBar.signIn.enabled": false,
+
+  // ==========================================
+  // 5. CẤU HÌNH THEO NGÔN NGỮ (Language Specific)
+  // ==========================================
+  // --- Go ---
+  "[go]": {
+    "editor.insertSpaces": true,
+    "editor.tabSize": 4,
+    "editor.detectIndentation": false,
+    "editor.formatOnSave": false,
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "never"
+    }
+  },
+
+  // --- Java & XML (4 spaces) ---
+  "[java]": {
+    "editor.insertSpaces": true,
+    "editor.tabSize": 4,
+    "editor.detectIndentation": false
+  },
+  "[xml]": {
+    "editor.insertSpaces": true,
+    "editor.tabSize": 4,
+    "editor.detectIndentation": false
+  },
+
+  // --- TypeScript, JavaScript & JSX (2 spaces) ---
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.insertSpaces": true,
+    "editor.tabSize": 2,
+    "editor.detectIndentation": false
+  },
+  "[javascript]": {
+    "editor.insertSpaces": true,
+    "editor.tabSize": 2,
+    "editor.detectIndentation": false
+  },
+  "[javascriptreact]": {
+    "editor.insertSpaces": true,
+    "editor.tabSize": 2,
+    "editor.detectIndentation": false
+  },
+
+  // --- Shell, YAML & JSON (2 spaces) ---
+  "[shellscript]": {
+    "editor.insertSpaces": true,
+    "editor.tabSize": 2,
+    "editor.detectIndentation": false
+  },
+  "[yaml]": {
+    "editor.insertSpaces": true,
+    "editor.tabSize": 2,
+    "editor.detectIndentation": false
+  },
+  "[json]": {
+    "editor.insertSpaces": true,
+    "editor.tabSize": 2,
+    "editor.detectIndentation": false
+  },
+  "[jsonc]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.insertSpaces": true,
+    "editor.tabSize": 2,
+    "editor.detectIndentation": false
+  },
+
+  // --- Rust & C/C++ Build ---
+  "terminal.integrated.env.linux": {
+    "PATH": "/home/stran/.cargo/bin:${env:PATH}"
+  },
+  "lldb.launch.env": {
+    "PATH": "/home/stran/.cargo/bin:${env:PATH}"
+  },
+  // rust-analyzer does not expand ${env:PATH} inside PATH itself, and without
+  // /usr/bin Cargo finds neither cc nor pkg-config. So list the directories.
+  "rust-analyzer.server.extraEnv": {
+    "PATH": "${userHome}/.cargo/bin:/usr/local/bin:/usr/bin:/bin"
+  },
+  "makefile.configureOnOpen": true,
+
+  // ==========================================
+  // 6. HỆ THỐNG & TELEMETRY
+  // ==========================================
+  "redhat.telemetry.enabled": true,
+  "claudeCode.newLook": true,
+  "workbench.colorTheme": "Dark Modern",
+  "window.density.layout": "compact",
+  "update.showReleaseNotes": false,
+  "workbench.iconTheme": "vscode-modern-color-icons",
+  "[less]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  }
+}
