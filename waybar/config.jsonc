@@ -2,9 +2,13 @@
 {
   "layer": "top",
   "position": "top",
-  "height": 32,
-  "spacing": 6,
+  "height": 30,
+  "spacing": 2,
+  // New colors from the app Settings, without building the bar anew.
+  "reload_style_on_change": true,
 
+  // "setsid -f" in the commands: Waybar ends what it has started itself when it
+  // reloads or quits, and so would close the apps.
   "modules-left": [
     "custom/arch",
     "sway/workspaces",
@@ -15,23 +19,23 @@
     "clock#date"
   ],
   "modules-right": [
-    "idle_inhibitor",
     "pulseaudio",
     "network",
     "custom/bluetooth",
     "backlight",
     "temperature",
-    "battery",
+    "battery#BAT0",
+    "battery#BAT1",
     "custom/cpubar",
     "memory",
-    "tray",
+    "group/tray-apps",
     "custom/power"
   ],
 
   "custom/arch": {
     "format": "",
     "tooltip": false,
-    "on-click": "~/.config/waybar/scripts/launcher.sh"
+    "on-click": "setsid -f ~/.config/waybar/scripts/launcher.sh"
   },
 
   "sway/workspaces": {
@@ -59,19 +63,9 @@
     "tooltip-format": "{app}: {title}"
   },
 
-  "idle_inhibitor": {
-    "format": "{icon}",
-    "format-icons": {
-      "activated": "",
-      "deactivated": ""
-    },
-    "tooltip-format-activated": "Idle inhibitor on",
-    "tooltip-format-deactivated": "Idle inhibitor off"
-  },
-
   "pulseaudio": {
-    "format": "{icon} {volume}%",
-    "format-bluetooth": "{icon} {volume}%",
+    "format": "{icon}  {volume}%",
+    "format-bluetooth": "{icon}  {volume}%",
     "format-muted": " muted",
     "format-icons": {
       "headphone": "",
@@ -80,27 +74,32 @@
       "default": "<span font_family='Symbols Nerd Font'></span>"
     },
     "scroll-step": 5,
-    "on-click": "~/.config/sway/scripts/audio-output menu",
-    "on-click-right": "pavucontrol",
+    "on-click": "~/.config/waybar/scripts/quick-panel",
+    "on-click-right": "setsid -f ~/.local/bin/settings sound",
     "tooltip-format": "{desc}"
   },
 
   "network": {
-    "format-wifi": " {essid}",
-    "format-ethernet": " {ipaddr}",
-    "format-linked": " {ifname}",
-    "format-disconnected": " offline",
-    "format-alt": "{ifname}: {ipaddr}/{cidr}",
-    "tooltip-format": "{ifname} via {gwaddr}"
+    "format-wifi": "",
+    "format-ethernet": "",
+    "format-linked": "",
+    "format-disconnected": "󰌙",
+    "tooltip-format": "{ifname}: {ipaddr}/{cidr}\nGateway: {gwaddr}",
+    "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ifname}: {ipaddr}/{cidr}\nGateway: {gwaddr}",
+    "tooltip-format-linked": "{ifname}: no IP address",
+    "tooltip-format-disconnected": "Disconnected",
+    "on-click": "~/.config/waybar/scripts/quick-panel",
+    "on-click-right": "setsid -f ~/.local/bin/settings network"
   },
 
   "custom/bluetooth": {
-    "exec": "sh ~/.config/sway/scripts/bluetooth-menu --waybar",
+    "exec": "~/.local/bin/quick-panel bluetooth-status",
     "return-type": "json",
     "hide-empty-text": true,
-    "interval": 5,
+    "restart-interval": 5,
     "format": "{}",
-    "on-click": "sh ~/.config/sway/scripts/bluetooth-menu"
+    "on-click": "~/.config/waybar/scripts/quick-panel",
+    "on-click-right": "setsid -f ~/.local/bin/settings bluetooth"
   },
 
   "backlight": {
@@ -126,6 +125,8 @@
   },
 
   "memory": {
+    // Seconds. The default of 30 shows a closed app long after it is gone.
+    "interval": 2,
     "format": " {}%"
   },
 
@@ -135,7 +136,34 @@
     "format-critical": " {temperatureC}°C"
   },
 
-  "battery": {
+  // Laptop batteries are named on purpose, and hidden when missing (desktop).
+  // Without "bat", waybar 0.15 also looks at Bluetooth keyboard batteries and
+  // aborts when one disconnects. Without "adapter" it can mistake a battery for
+  // the charger. Names differ per laptop: ls /sys/class/power_supply
+  "battery#BAT0": {
+    "bat": "BAT0",
+    "adapter": "AC",
+    "states": {
+      "warning": 30,
+      "critical": 15
+    },
+    "format": "{icon} {capacity}%",
+    "format-charging": " {capacity}%",
+    "format-plugged": " {capacity}%",
+    "format-full": " {capacity}%",
+    "format-alt": "{time} {icon}",
+    "format-icons": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ]
+  },
+
+  "battery#BAT1": {
+    "bat": "BAT1",
+    "adapter": "AC",
     "states": {
       "warning": 30,
       "critical": 15
@@ -157,27 +185,28 @@
   "clock#date": {
     "interval": 1,
     "format": "{:%b %d  %H:%M:%S}",
-    "tooltip": true,
-    "tooltip-format": "<span size='large' weight='bold'>{:%A, %d %B %Y}</span>\n<span font='monospace' size='small'>{calendar}</span>",
-    "calendar": {
-      "mode": "month",
-      "mode-mon-col": 3,
-      "weeks-pos": "right",
-      "iso8601": true,
-      "on-scroll": 1,
-      "format": {
-        "months": "<span color='#8ab4f8'><b>{}</b></span>",
-        "weekdays": "<span color='#ffca28'><b>{}</b></span>",
-        "weeks": "<span color='#7dd3a8'>W{}</span>",
-        "days": "<span color='#e8edf2'>{}</span>",
-        "today": "<span color='#10151c' background='#8ab4f8'><b> {}</b></span>"
-      }
+    "tooltip-format": "{:%A, %d %B %Y}",
+    "on-click": "~/.config/waybar/scripts/quick-panel calendar"
+  },
+
+  // Tray icons stay hidden behind the arrow until it is clicked. The first
+  // module is the one that always shows.
+  "group/tray-apps": {
+    "orientation": "inherit",
+    "drawer": {
+      "transition-duration": 200,
+      "transition-left-to-right": false,
+      "click-to-reveal": true
     },
-    "actions": {
-      "on-click-right": "mode",
-      "on-scroll-up": "shift_up",
-      "on-scroll-down": "shift_down"
-    }
+    "modules": [
+      "custom/tray-arrow",
+      "tray"
+    ]
+  },
+
+  "custom/tray-arrow": {
+    "format": "󰅁",
+    "tooltip-format": "Tray icons"
   },
 
   "tray": {
@@ -188,7 +217,7 @@
   "custom/power": {
     "format": "⏻",
     "tooltip": false,
-    "on-click": "wlogout --layout $HOME/.config/wlogout/layout -C $HOME/.config/wlogout/style.css --buttons-per-row 3 --column-spacing 18 --row-spacing 18 --margin 300"
+    "on-click": "~/.config/waybar/scripts/quick-panel power"
   },
 
   "custom/cpubar": {
@@ -196,6 +225,6 @@
     "return-type": "json",
     "exec": "~/.config/waybar/scripts/cpu_bar.sh",
     "interval": 1,
-    "on-click": "foot -e btop"
+    "on-click": "setsid -f ~/.local/bin/task-manager"
   }
 }

@@ -1,0 +1,11 @@
+[package]
+name = "lock-screen"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+gtk.workspace = true
+gtk4-session-lock.workspace = true
+kit.workspace = true
+pam-client2.workspace = true

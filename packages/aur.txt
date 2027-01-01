@@ -4,5 +4,4 @@ paru
 postman-bin
 sublime-text-4
 visual-studio-code-bin
-wlogout
 yay

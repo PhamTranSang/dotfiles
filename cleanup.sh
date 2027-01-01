@@ -4,14 +4,14 @@
 #
 #   ./cleanup.sh            # interactive (pacman asks before removing)
 #   ./cleanup.sh --yes      # non-interactive (assume yes)
-#   KEEP_ORPHANS="meson rust cargo" ./cleanup.sh   # keep specific orphans
+#   KEEP_ORPHANS="rust cmake" ./cleanup.sh   # keep specific orphans
 #
 # Safe to re-run. Needs sudo for the system parts.
 set -euo pipefail
 
 # Orphan packages to KEEP even when nothing depends on them (build tools /
 # toolchains you still want around). Override via the KEEP_ORPHANS env var.
-read -r -a KEEP_ORPHANS <<< "${KEEP_ORPHANS:-meson rust}"
+read -r -a KEEP_ORPHANS <<< "${KEEP_ORPHANS:-rust}"
 
 ASSUME_YES=0
 [[ "${1:-}" == "--yes" || "${1:-}" == "-y" ]] && ASSUME_YES=1

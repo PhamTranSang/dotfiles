@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Settings
+Comment=Sound, network, monitors and the rest of the desktop
+Exec=sh -c "exec ~/.local/bin/settings"
+Icon=preferences-system
+Categories=Settings;
+Keywords=sound;network;wifi;bluetooth;display;monitor;wallpaper;lock;mouse;keyboard;startup;
+StartupNotify=false

@@ -1,20 +1,16 @@
 #!/usr/bin/env sh
+# Locks the screen with apps/lock-screen. gtklock takes over if that is not
+# built or crashes; until then sway itself keeps the session locked.
 set -eu
 
-config="${HOME}/.config/sway/lock-screen/config.ini"
-runtime_config="/tmp/fun-lock-gtklock-${UID:-$(id -u)}.ini"
-module="${HOME}/.config/sway/lock-screen/build/libpacman-lock-module.so"
+app="${HOME}/.local/bin/lock-screen"
+log=/tmp/fun-lock.log
 
-if [ ! -f "$config" ]; then
-  printf 'fun-lock: missing gtklock config: %s\n' "$config" >&2
-  exit 1
+if [ -x "$app" ]; then
+  # No input method for a password, and no GPU state to lose in a suspend.
+  GTK_IM_MODULE=gtk-im-context-simple GSK_RENDERER=cairo "$app" >>"$log" 2>&1 && exit
+  printf 'fun-lock: lock-screen failed, starting gtklock\n' >>"$log"
 fi
 
-if [ ! -f "$module" ]; then
-  printf 'fun-lock: missing gtklock animation module: %s\n' "$module" >&2
-  printf 'fun-lock: rebuild with: cd ~/.config/sway/lock-screen && ninja -C build\n' >&2
-  exit 1
-fi
-
-sed "s|\${HOME}|${HOME}|g" "$config" > "$runtime_config"
-exec gtklock -c "$runtime_config" >>/tmp/fun-lock.log 2>&1
+# When another locker is already active, this ends at once too.
+exec gtklock >>"$log" 2>&1

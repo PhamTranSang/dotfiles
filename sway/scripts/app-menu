@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Open the wofi app menu, or close it when it is already open.
+# wofi cannot size itself, so fit its width to the longest app name.
+# -r skips dead processes that nobody has cleaned up yet.
+pkill -r R,S,D -x wofi && exit 0
+
+# User entries come first: they override system ones with the same file name.
+IFS=: read -ra dirs <<<"${XDG_DATA_HOME:-$HOME/.local/share}:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+shopt -s nullglob
+declare -A seen
+files=()
+for dir in "${dirs[@]}"; do
+  for file in "$dir"/applications/*.desktop; do
+    [[ -r $file && -z ${seen[${file##*/}]:-} ]] || continue
+    seen[${file##*/}]=1
+    files+=("$file")
+  done
+done
+
+longest=$(awk '
+  function done() { if (!hidden && length(name) > max) max = length(name) }
+  FNR == 1 { done(); name = ""; hidden = 0; main = 0 }
+  /^\[/ { main = /^\[Desktop Entry\]/ }
+  !main { next }
+  /^Name=/ { name = substr($0, 6) }
+  /^(NoDisplay|Hidden)=true/ { hidden = 1 }
+  /^OnlyShowIn=/ && !/[=;]sway(;|$)/ { hidden = 1 }
+  /^NotShowIn=.*[=;]?sway(;|$)/ { hidden = 1 }
+  END { done(); print max + 0 }
+' "${files[@]}" /dev/null)
+
+# 7px per character (13px Adwaita Sans, on average less), plus the icon and the padding in
+# wofi/style.css.
+width=$((longest * 7 + 74))
+((width < 260)) && width=260
+((width > 560)) && width=560
+# wofi cannot import a file, so give it the colors and the style in one.
+style="${XDG_RUNTIME_DIR:-/tmp}/wofi.css"
+config="${XDG_CONFIG_HOME:-$HOME/.config}"
+cat "$config/sway/colors.css" "$config/wofi/style.css" >"$style"
+exec wofi --width "$width" --style "$style"

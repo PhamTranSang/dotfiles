@@ -5,3 +5,17 @@ intel-ucode
 grub
 efibootmgr
 os-prober
+intel-media-driver
+libva-intel-driver
+vulkan-intel
+vulkan-nouveau
+vulkan-radeon
+xf86-video-amdgpu
+xf86-video-ati
+xf86-video-nouveau
+iwd
+wireless_tools
+wmenu
+xorg-xinit
+xorg-server
+maia

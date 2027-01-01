@@ -1,0 +1,4 @@
+#!/bin/sh
+# Started by greetd after the login. The login shell reads files such as
+# ~/.zprofile, which greetd itself does not. Messages: journalctl -t sway
+exec systemd-cat --identifier=sway "$SHELL" -l -c 'exec sway'

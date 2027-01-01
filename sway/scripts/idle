@@ -1,0 +1,83 @@
+#!/usr/bin/env sh
+# What happens while nobody uses the computer. The times, in seconds, come from
+# settings.conf (app Settings, page "Lock & sleep"); 0 means never.
+#   idle          start swayidle with them, in place of the one that runs
+#   idle lock     lock now, or wait in the background while sound is playing
+#   idle sleep    the same for a suspend
+#   idle cancel   the user is back: stop waiting
+set -eu
+
+here="${HOME}/.config/sway"
+self="$here/scripts/idle"
+lock="$here/scripts/fun-lock"
+interval=5
+
+after() {
+  value=$(awk -v key="$1" '$1 == "set" && $2 == "$" key { value = $3 } END { print value }' \
+    "$here/settings.conf" 2>/dev/null) || value=
+  case "$value" in
+    '' | *[!0-9]*) echo "$2" ;;
+    *) echo "$value" ;;
+  esac
+}
+
+audio_playing() {
+  LC_ALL=C pactl list short sinks 2>/dev/null | grep -q 'RUNNING$'
+}
+
+act() {
+  case "$1" in
+    lock) exec "$lock" ;;
+    # swayidle locks before the computer sleeps.
+    sleep) exec systemctl suspend ;;
+  esac
+}
+
+# Only of this session: another sway may run beside it.
+stop_old() {
+  for pid in $(pgrep -u "$(id -u)" -x swayidle); do
+    if tr '\0' '\n' <"/proc/$pid/environ" 2>/dev/null | grep -qx "SWAYSOCK=$SWAYSOCK"; then
+      kill "$pid" 2>/dev/null || true
+    fi
+  done
+}
+
+case "${1:-}" in
+  '')
+    stop_old
+    lock_after=$(after lock_after 300)
+    screen_off_after=$(after screen_off_after 0)
+    sleep_after=$(after sleep_after 0)
+    set -- -w before-sleep "$lock"
+    if [ "$lock_after" -gt 0 ]; then
+      set -- "$@" timeout "$lock_after" "$self lock" resume "$self cancel"
+    fi
+    if [ "$screen_off_after" -gt 0 ]; then
+      set -- "$@" timeout "$screen_off_after" 'swaymsg "output * power off"' \
+        resume 'swaymsg "output * power on"'
+    fi
+    if [ "$sleep_after" -gt 0 ]; then
+      set -- "$@" timeout "$sleep_after" "$self sleep" resume "$self cancel"
+    fi
+    # Not a child of Settings, which may close any time.
+    setsid -f swayidle "$@" >/dev/null 2>&1
+    ;;
+  cancel)
+    # [-] keeps pkill from matching another pkill's own command line
+    pkill -f 'scripts/idle [-]-wait' || true
+    ;;
+  --wait)
+    needed=$(after "$2_after" 300)
+    quiet=0
+    while [ "$quiet" -lt "$needed" ]; do
+      sleep "$interval"
+      if audio_playing; then quiet=0; else quiet=$((quiet + interval)); fi
+    done
+    # exec, so that a later "cancel" can never match the running locker
+    act "$2"
+    ;;
+  lock | sleep)
+    audio_playing || act "$1"
+    "$self" --wait "$1" >/dev/null 2>&1 &
+    ;;
+esac
