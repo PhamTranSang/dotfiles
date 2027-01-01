@@ -228,8 +228,8 @@ bindsym $mod+r mode "resize"
     bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
     # Screenshots
     bindsym Print exec ~/.config/sway/scripts/flameshot-sway
-    bindsym Shift+Print exec ~/.config/sway/scripts/sway-screenshot-region
-    bindsym Ctrl+Print exec ~/.config/sway/scripts/sway-screenshot-full
+    bindsym Shift+Print exec ~/.config/sway/scripts/screenshot region
+    bindsym Ctrl+Print exec ~/.config/sway/scripts/screenshot full
 
 #
 # Status Bar:

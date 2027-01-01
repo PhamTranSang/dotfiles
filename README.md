@@ -39,7 +39,11 @@ ENABLE_SERVICES=0 ./bootstrap-arch.sh
 - Build tools for the desktop apps: `gcc`, `pkgconf`, and
   `rust` if there is no `cargo` yet
 - `yay` (built from source if missing), then AUR packages from `packages/aur.txt`
-- Enables: NetworkManager, seatd, LightDM, Docker, ufw, and the `fstrim` timer
+- [Oh My Zsh](https://github.com/ohmyzsh/ohmyzsh) into `~/.oh-my-zsh`, if missing,
+  and zsh as the login shell
+- The VS Code extensions from `vscode/extensions.txt`
+- Enables: NetworkManager, seatd, LightDM, Docker, ufw, the `fstrim` timer, and
+  the server of [Lotus](https://lotusinputmethod.github.io/) (Vietnamese input)
 
 All installs use `--needed`, so anything already present is **skipped, never
 re-installed or errored**. It is always safe to re-run.
@@ -47,10 +51,11 @@ re-installed or errored**. It is always safe to re-run.
 ### What `install-dotfiles.sh` does
 
 - **Symlinks** each config folder to `~/.config/<app>/` (alacritty, sway,
-  mako, waybar, wofi) so edits are live — see §2
+  mako, waybar, wofi, fcitx5) so edits are live — see §2
 - **Symlinks** the desktop entries in `applications/` into
   `~/.local/share/applications/`
-- **Symlinks** `zsh/zshrc` to `~/.zshrc`
+- **Symlinks** `zsh/zshrc`, `zsh/zprofile` and `zsh/zshenv` to `~/.zshrc`,
+  `~/.zprofile` and `~/.zshenv`
 - **Symlinks** `vscode/settings.json` to `~/.config/Code/User/settings.json`
   (only this file: VS Code keeps its caches in the same folder)
 - **Copies** `flameshot/` and `mimeapps.list` (these get rewritten at runtime —
@@ -118,6 +123,7 @@ This writes:
 
 - `packages/native.txt` — explicitly installed official packages (`pacman -Qqen`)
 - `packages/aur.txt` — explicitly installed AUR packages (`pacman -Qqem`)
+- `vscode/extensions.txt` — installed VS Code extensions
 
 Two kinds of entries are filtered out automatically:
 
@@ -213,9 +219,13 @@ session.
 | `alacritty/` | `~/.config/alacritty/` | Terminal config |
 | `fontconfig/` | `~/.config/fontconfig/` | Font preferences (Noto + emoji fallback) |
 | `tmux/` | `~/.config/tmux/` | tmux config + usage guide ([`tmux/README.md`](tmux/README.md)) |
-| `nvim/` | `~/.config/nvim/` | Neovim thuần (lazy.nvim): LSP Rust/Go, treesitter, conform, gitsigns, statusline tự viết |
+| `nvim/` | `~/.config/nvim/` | Plain Neovim (lazy.nvim): Rust/Go LSP, treesitter, conform, gitsigns, custom statusline |
 | `zsh/zshrc` | `~/.zshrc` | Zsh config (oh-my-zsh + zsh-autosuggestions) |
+| `zsh/zprofile` | `~/.zprofile` | Login shell environment (fcitx input method) |
+| `zsh/zshenv` | `~/.zshenv` | Adds `~/.cargo/bin` to `PATH` if rustup is installed |
 | `flameshot/` | `~/.config/flameshot/` | Screenshot tool config (copy only, see §2) |
+| `fcitx5/` | `~/.config/fcitx5/` | Input method: Lotus (VNI), hotkeys, mode per app |
+| `vscode/extensions.txt` | — | VS Code extensions to install |
 | `applications/` | `~/.local/share/applications/` | Desktop entries and launcher overrides |
 | `mimeapps.list` | `~/.config/mimeapps.list` | Default application associations |
 | `packages/native.txt` | — | Official Arch packages to install |

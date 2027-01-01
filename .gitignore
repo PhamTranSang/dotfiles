@@ -10,3 +10,5 @@ apps/target/
 
 # vscode
 .vscode/
+# fcitx5 cache
+fcitx5/conf/cached_layouts

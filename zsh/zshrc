@@ -139,4 +139,7 @@ export NVM_DIR="$HOME/.nvm"
 # PATH GO
 export PATH="$PATH:$(go env GOPATH)/bin"
 
-export PATH="/home/stran/.local/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
+
+# Keep only the first copy of each PATH entry (nested shells add them again)
+typeset -U path PATH
