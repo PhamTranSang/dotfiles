@@ -1,0 +1,13 @@
+dropdown > button {
+  padding: 6px 10px;
+  background: @raised;
+}
+dropdown > button:hover {
+  background: @chosen;
+}
+.card dropdown > button {
+  background: @chosen;
+}
+.card dropdown > button:hover {
+  background: mix(@chosen, @text, 0.08);
+}

@@ -1,0 +1,67 @@
+/* Window with pages, see shell.rs */
+.side {
+  padding: 9px 8px;
+  min-width: 170px;
+}
+.pages {
+  background: none;
+}
+.pages row {
+  padding: 7px 10px;
+  margin-bottom: 2px;
+  border-radius: var(--radius-row);
+  color: @text;
+}
+.pages row:hover {
+  background: @list;
+}
+.pages row:selected {
+  background: @raised;
+  color: @text;
+}
+.pages row:selected .icon {
+  color: @accent;
+}
+.pages row:focus-visible {
+  outline: 1px solid @accent;
+  outline-offset: -1px;
+}
+.pages .icon {
+  font-size: 16px;
+  min-width: 18px;
+  color: @quiet;
+}
+.content {
+  margin: 7px 7px 7px 0;
+  background: @list;
+  border-radius: var(--radius-window);
+}
+.tools {
+  padding: 9px 9px 9px 16px;
+  min-height: 30px;
+  border-bottom: 1px solid @line;
+}
+.tools > .title {
+  font-size: var(--font-title);
+}
+.foot {
+  padding: 7px 16px;
+  border-top: 1px solid @line;
+}
+.tools > button {
+  min-height: 18px;
+  min-width: 60px;
+}
+.side > .section {
+  margin: 20px 10px 6px;
+}
+/* A page that scrolls. */
+.page {
+  padding: 16px 20px 22px;
+}
+.page .section {
+  margin-top: 12px;
+}
+.page > .section:first-child {
+  margin-top: 0;
+}

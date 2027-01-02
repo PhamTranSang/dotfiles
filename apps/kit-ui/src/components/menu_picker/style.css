@@ -1,0 +1,23 @@
+.menu-picker > button {
+  padding: 5px 11px;
+  background: @raised;
+}
+.menu-picker > button:hover {
+  background: @chosen;
+}
+
+.menu-items row {
+  padding: 6px 8px;
+  border-radius: var(--radius-item);
+}
+.menu-items {
+  background: none;
+  color: @text;
+}
+.menu-items row:hover {
+  background: @hover;
+}
+.menu-items row:selected {
+  background: @chosen;
+  color: @text;
+}

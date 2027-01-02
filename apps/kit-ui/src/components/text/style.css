@@ -1,0 +1,40 @@
+.dim {
+  color: @quiet;
+  font-size: var(--font-small);
+}
+.muted {
+  color: @quiet;
+}
+.title {
+  font-weight: 600;
+}
+.section {
+  color: @quiet;
+  font-size: var(--font-small);
+  font-weight: 600;
+}
+.error {
+  color: @danger;
+}
+.icon {
+  font-family: "Symbols Nerd Font", "JetBrainsMono Nerd Font";
+  font-size: 17px;
+  min-width: 22px;
+}
+.headline {
+  padding: 4px 6px 0;
+}
+.headline > .over {
+  color: @accent;
+  font-size: var(--font-subtitle);
+  font-weight: 600;
+}
+.headline > .large {
+  font-size: 22px;
+  font-weight: 600;
+}
+/* A code to compare or to type. */
+.code {
+  font-size: var(--font-heading);
+  font-weight: 600;
+}

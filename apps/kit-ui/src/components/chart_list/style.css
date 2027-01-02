@@ -1,0 +1,67 @@
+.chart-list {
+  background: none;
+  padding: 8px;
+  min-width: 190px;
+  border-right: 1px solid @line;
+}
+.chart-list row {
+  padding: 8px 9px;
+  margin-bottom: 2px;
+  border-radius: var(--radius-row);
+}
+.chart-list row:hover {
+  background: @hover;
+}
+.chart-list row:selected {
+  background: @raised;
+  color: @text;
+}
+.chart-list row:focus-visible {
+  outline: 1px solid @accent;
+  outline-offset: -1px;
+}
+.chart-list .name {
+  font-weight: 600;
+}
+.chart.small {
+  border: 1px solid alpha(currentColor, 0.45);
+  border-radius: 4px;
+}
+.chart.large {
+  border: 1px solid alpha(currentColor, 0.35);
+  border-radius: var(--radius-control);
+  background: alpha(@ground, 0.55);
+}
+.chart.accent {
+  color: @accent;
+}
+.chart.blue {
+  color: @blue;
+}
+.chart.green {
+  color: @green;
+}
+.chart.purple {
+  color: @purple;
+}
+.chart.teal {
+  color: @teal;
+}
+.chart-page {
+  padding: 16px 20px 18px;
+}
+.chart-page .title {
+  font-size: var(--font-heading);
+}
+.chart-page .reading {
+  font-size: var(--font-title);
+  color: @quiet;
+}
+.chart-page .fact {
+  color: @quiet;
+  font-size: var(--font-small);
+}
+.chart-page .fact-value {
+  font-size: 16px;
+  font-weight: 500;
+}

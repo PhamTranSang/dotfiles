@@ -1,0 +1,54 @@
+.card.calendar {
+  padding: 8px 6px;
+}
+.calendar .month {
+  padding-left: 6px;
+  font-size: var(--font-subtitle);
+  font-weight: 600;
+}
+.calendar button.arrow {
+  padding: 4px 6px;
+}
+.day {
+  min-width: 38px;
+  min-height: 40px;
+  border-radius: var(--radius-row);
+}
+.day .note {
+  font-size: 10px;
+  font-weight: 400;
+  opacity: 0.6;
+}
+.day .strong {
+  color: @accent;
+  opacity: 1;
+}
+.day.weekend {
+  color: @quiet;
+}
+.day.other {
+  color: @faint;
+}
+.day.other .strong {
+  opacity: 0.45;
+}
+.day.head {
+  min-height: 24px;
+  color: @quiet;
+  font-size: var(--font-caption);
+  font-weight: 600;
+}
+.day.week {
+  color: @accent;
+  font-size: var(--font-caption);
+  opacity: 0.6;
+}
+.day.today {
+  background: @accent;
+  color: @on_accent;
+  font-weight: 600;
+}
+.day.today .note {
+  color: @on_accent;
+  opacity: 0.85;
+}

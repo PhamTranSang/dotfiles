@@ -1,0 +1,12 @@
+.prompt {
+  padding: 8px 9px 8px 16px;
+  background: @raised;
+  border-bottom: 1px solid @line;
+}
+.prompt > button {
+  min-height: 18px;
+  min-width: 60px;
+}
+.prompt > button.action {
+  background: @chosen;
+}

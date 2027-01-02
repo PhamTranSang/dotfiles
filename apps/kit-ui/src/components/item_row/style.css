@@ -1,0 +1,7 @@
+.item {
+  padding: 6px;
+}
+.item.active .icon,
+.item.active .state {
+  color: @accent;
+}

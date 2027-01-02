@@ -1,0 +1,77 @@
+/* The window, and plain GTK widgets that need no code of ours. */
+* {
+  font-family: "Adwaita Sans", "Symbols Nerd Font", sans-serif;
+  font-size: var(--font-body);
+  text-shadow: none;
+}
+
+window {
+  background: @ground;
+  color: @text;
+}
+
+
+popover > contents {
+  padding: 4px;
+  border: 1px solid @chosen;
+  border-radius: var(--radius-card);
+  box-shadow: none;
+  background: @list;
+  color: @text;
+}
+popover listview {
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: @text;
+}
+popover listview > row {
+  min-height: 0;
+  padding: 6px 8px;
+  border-radius: var(--radius-item);
+}
+popover listview > row:hover {
+  background: @hover;
+}
+popover listview > row:selected {
+  background: @chosen;
+  color: @text;
+}
+
+progressbar,
+progressbar trough,
+progressbar progress {
+  min-width: 0;
+  min-height: 4px;
+  margin: 0;
+  border: none;
+  border-radius: 2px;
+}
+progressbar trough {
+  padding: 0;
+  background: @raised;
+}
+progressbar progress {
+  background: @accent;
+}
+
+scrollbar {
+  border: none;
+  background: none;
+}
+scrollbar slider {
+  min-width: 6px;
+  min-height: 30px;
+  border-radius: 4px;
+  background: alpha(@text, 0.22);
+}
+scrollbar slider:hover {
+  background: alpha(@text, 0.4);
+}
+
+tooltip {
+  border: 1px solid @chosen;
+  border-radius: var(--radius-control);
+  background: @raised;
+  color: @text;
+}

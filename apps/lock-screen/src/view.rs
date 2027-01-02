@@ -372,15 +372,15 @@ fn label(text: &str, name: &str) -> gtk::Label {
 fn load_css() {
     // Always the dark ground, which fits the picture, but with the accent of the
     // theme.
-    let colors = kit::theme::colors();
+    let colors = kit_ui::theme::colors(&desktop::colors_file());
     let accent = ["accent", "on_accent"].map(|name| {
-        let color = kit::theme::value(&colors, name).unwrap_or("white");
+        let color = kit_ui::theme::value(&colors, name).unwrap_or("white");
         format!("@define-color {name} {color};\n")
     });
     let style = [
-        kit::theme::COLORS,
+        kit_ui::theme::COLORS,
         &accent.concat(),
         include_str!("style.css"),
     ];
-    kit::theme::load_only(&style.concat());
+    kit_ui::theme::load_only(&style.concat());
 }

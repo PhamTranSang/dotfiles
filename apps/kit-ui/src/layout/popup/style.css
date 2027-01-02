@@ -1,0 +1,18 @@
+/* Windows over the screen, see popup.rs */
+window.popup {
+  background: transparent;
+}
+/* GTK shows nothing for a fully transparent window, and then it gets no clicks. */
+window.cover {
+  background: rgba(0, 0, 0, 0.01);
+}
+window.dimmed {
+  background: rgba(10, 10, 10, 0.78);
+}
+.panel {
+  padding: 9px;
+  border: 1px solid @chosen;
+  border-radius: 13px;
+  background: @ground;
+  color: @text;
+}

@@ -1,0 +1,8 @@
+.card {
+  background: @list;
+  border-radius: var(--radius-card);
+  padding: 12px;
+}
+.content .card {
+  background: @raised;
+}

@@ -254,22 +254,32 @@ programs into `~/.local/bin`; that needs `cargo` and `gtk4-layer-shell`.
 
 | Folder | What it is |
 | --- | --- |
-| `kit` | The common look (colors, widgets), the window with a list of pages, and the connection to Sway |
-| `devices` | Sound, network, and Bluetooth, for the panel and for Settings |
+| `kit-ui` | The UI library: all components, layouts, and CSS. It gets data and callbacks, and knows nothing of the apps or of Sway |
+| `desktop` | What the apps share besides UI: the connection to Sway, memory, and where the colors are |
+| `devices` | Sound, network, and Bluetooth, for both the panel and Settings |
 | `quick-panel` | The panel, the calendar, and the power menu of Waybar |
 | `settings` | Settings |
 | `task-manager` | Task manager |
-| `lock-screen`, `login-screen` | Lock screen and login screen |
+| `lock-screen`, `login-screen` | Lock screen and login screen, with a style of their own |
+
+`devices`, `quick-panel`, `settings`, and `task-manager` are built the same way:
+`pages` puts components of `kit-ui` together, `services` talks to the system, and
+`models`, where there is one, is only data. `app` is the window around the pages.
+A new widget or CSS rule goes into `kit-ui`.
+
+A module with nothing beside it is one file, `card.rs`. With tests, a style, or
+parts of its own it is a folder: `calendar/mod.rs`, `calendar/tests.rs`,
+`calendar/style.css`.
 
 Settings writes the colors into `sway/colors.css` for the apps, Waybar, and wofi,
 and into `colors.mako`, `colors.toml`, `colors.tmux`, and `colors.lua` beside it for
 mako, Alacritty, tmux, and Neovim. The themes are in
-[`apps/settings/src/themes.rs`](apps/settings/src/themes.rs).
+[`apps/settings/src/services/themes/mod.rs`](apps/settings/src/services/themes/mod.rs).
 
 To make a new app, copy the `Cargo.toml` of `settings` into a new folder, add
 the folder to `members` in `apps/Cargo.toml` and to the list in
-`apps/install.sh`, call `kit::theme::load("")`, and open a `kit::shell::Shell`
-with its pages.
+`apps/install.sh`, call `kit_ui::theme::load(&desktop::colors_file())`, and open a
+`kit_ui::Shell` with its pages.
 
 ### Settings
 

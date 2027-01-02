@@ -1,0 +1,9 @@
+.meter {
+  padding: 6px 10px;
+}
+progressbar.blue progress {
+  background: @blue;
+}
+progressbar.green progress {
+  background: @green;
+}

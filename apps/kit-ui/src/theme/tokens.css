@@ -1,0 +1,15 @@
+/* The sizes of the apps. The colors are in colors.css. Needs GTK 4.16. */
+:root {
+  --font-caption: 11px;
+  --font-small: 12px;
+  --font-body: 13px;
+  --font-subtitle: 14px;
+  --font-title: 15px;
+  --font-heading: 20px;
+
+  --radius-item: 6px;
+  --radius-control: 7px;
+  --radius-row: 8px;
+  --radius-card: 9px;
+  --radius-window: 11px;
+}

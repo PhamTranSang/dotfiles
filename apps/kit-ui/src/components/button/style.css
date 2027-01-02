@@ -1,0 +1,74 @@
+/* Buttons: flat, .action for a visible one, .primary for the main one. */
+button {
+  min-width: 0;
+  min-height: 0;
+  padding: 6px 8px;
+  border: none;
+  border-radius: var(--radius-control);
+  outline: none;
+  box-shadow: none;
+  background: none;
+  color: @text;
+  font-weight: 400;
+}
+button:hover {
+  background: @hover;
+}
+button:active {
+  background: @chosen;
+}
+button:focus-visible {
+  outline: 1px solid @accent;
+  outline-offset: -1px;
+}
+button:disabled {
+  color: @faint;
+}
+button.row {
+  padding: 8px;
+}
+button.row.selected {
+  background: @raised;
+}
+.content button.row.selected {
+  background: @chosen;
+}
+button .mark {
+  color: @accent;
+}
+button.action {
+  padding: 5px 11px;
+  background: @raised;
+}
+button.action:hover {
+  background: @chosen;
+}
+.card button.action {
+  background: @chosen;
+}
+.card button.action:hover {
+  background: mix(@chosen, @text, 0.08);
+}
+button.action.danger {
+  color: @danger;
+}
+button.primary {
+  padding: 5px 12px;
+  background: @accent;
+  color: @on_accent;
+  font-weight: 600;
+}
+button.primary:hover {
+  background: shade(@accent, 1.1);
+}
+button.primary:active {
+  background: shade(@accent, 0.9);
+}
+button.primary:disabled {
+  background: @raised;
+  color: @faint;
+}
+button.primary:focus-visible {
+  outline: 2px solid @text;
+  outline-offset: 1px;
+}

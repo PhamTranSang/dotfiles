@@ -6,5 +6,5 @@ publish.workspace = true
 
 [dependencies]
 gtk.workspace = true
-kit.workspace = true
+kit-ui.workspace = true
 serde_json.workspace = true

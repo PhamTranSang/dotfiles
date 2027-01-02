@@ -1,0 +1,30 @@
+.color-button {
+  margin-left: 6px;
+}
+.color-button > button {
+  padding: 2px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-card);
+}
+.color-button.selected > button {
+  border-color: @text;
+}
+.colors {
+  padding: 10px;
+}
+.colors button .icon {
+  font-size: var(--font-title);
+  min-width: 18px;
+}
+.colors scale > trough,
+.colors scale > trough > highlight {
+  background: none;
+}
+.colors scale > trough > slider {
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4);
+}
+.colors entry {
+  min-height: 24px;
+  padding: 0 7px;
+}

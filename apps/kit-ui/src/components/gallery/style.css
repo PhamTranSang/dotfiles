@@ -1,0 +1,14 @@
+.picture {
+  padding: 3px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-card);
+}
+.picture.selected {
+  border-color: @accent;
+}
+.picture picture,
+.picture image,
+.picture .text {
+  border-radius: 5px;
+  background: @ground;
+}

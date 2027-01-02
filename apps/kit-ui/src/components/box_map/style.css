@@ -1,0 +1,5 @@
+.map {
+  border-radius: var(--radius-card);
+  background: @ground;
+  color: @accent;
+}

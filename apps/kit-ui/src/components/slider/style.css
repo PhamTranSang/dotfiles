@@ -1,0 +1,33 @@
+scale {
+  padding: 6px 0;
+}
+scale > trough {
+  min-height: 5px;
+  border: none;
+  border-radius: 3px;
+  outline: none;
+  background: @chosen;
+}
+scale > trough > highlight {
+  min-height: 5px;
+  margin: 0;
+  border: none;
+  border-radius: 3px;
+  background: @accent;
+}
+scale > trough > slider {
+  min-width: 15px;
+  min-height: 15px;
+  margin: -5px 0;
+  border: none;
+  border-radius: 8px;
+  box-shadow: none;
+  background: @text;
+}
+scale:focus-visible > trough > slider {
+  outline: 2px solid @accent;
+  outline-offset: 1px;
+}
+scale.muted > trough > highlight {
+  background: @quiet;
+}

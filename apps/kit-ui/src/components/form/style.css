@@ -1,0 +1,6 @@
+.form {
+  background: @ground;
+  border-radius: var(--radius-row);
+  padding: 10px;
+  margin: 2px 0 8px;
+}

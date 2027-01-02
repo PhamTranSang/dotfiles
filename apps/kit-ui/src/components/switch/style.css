@@ -1,0 +1,31 @@
+switch {
+  min-width: 38px;
+  min-height: 21px;
+  padding: 0;
+  border: none;
+  border-radius: 11px;
+  background: @chosen;
+}
+switch:checked {
+  background: @accent;
+}
+switch:focus-visible {
+  outline: 1px solid @text;
+  outline-offset: 1px;
+}
+switch > image {
+  opacity: 0;
+  -gtk-icon-size: 1px;
+}
+switch > slider {
+  min-width: 15px;
+  min-height: 15px;
+  margin: 3px;
+  border: none;
+  border-radius: 8px;
+  box-shadow: none;
+  background: @text;
+}
+switch:checked > slider {
+  background: @on_accent;
+}

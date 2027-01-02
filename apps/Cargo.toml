@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["kit", "devices", "quick-panel", "settings", "task-manager", "lock-screen", "login-screen"]
+members = ["kit-ui", "desktop", "devices", "quick-panel", "settings", "task-manager", "lock-screen", "login-screen"]
 
 [workspace.package]
 version = "0.1.0"
@@ -8,7 +8,8 @@ edition = "2024"
 publish = false
 
 [workspace.dependencies]
-kit = { path = "kit" }
+kit-ui = { path = "kit-ui" }
+desktop = { path = "desktop" }
 devices = { path = "devices" }
 lock-screen = { path = "lock-screen" }
 gtk = { package = "gtk4", version = "0.11", features = ["v4_12"] }

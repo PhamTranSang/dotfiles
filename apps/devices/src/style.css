@@ -1,5 +1,0 @@
-/* The cards of sound, network and Bluetooth. */
-.connected .icon, .connected .state { color: @accent; }
-.device { padding: 6px; }
-.code { font-size: 20px; font-weight: 600; }
-.details { padding: 2px 6px 8px 42px; }

@@ -1,0 +1,43 @@
+button.tile {
+  min-width: 128px;
+  min-height: 136px;
+  padding: 0;
+  border: 1px solid @chosen;
+  border-radius: 14px;
+  background: @list;
+  transition:
+    background 120ms ease,
+    border-color 120ms ease;
+}
+/* Needed: without a transition, GTK 4.22 keeps the old color when focus moves. */
+button.tile label {
+  transition: color 120ms ease;
+}
+button.tile .glyph {
+  font-family: "Symbols Nerd Font";
+  font-size: 38px;
+}
+button.tile .name {
+  font-size: var(--font-subtitle);
+}
+button.tile .key {
+  color: @quiet;
+  font-size: var(--font-caption);
+}
+button.tile:focus {
+  outline: none;
+  border-color: @accent;
+  background: @raised;
+}
+button.tile:focus .glyph {
+  color: @accent;
+}
+button.tile.danger:focus {
+  border-color: @danger;
+}
+button.tile.danger:focus .glyph {
+  color: @danger;
+}
+button.tile:active {
+  background: @chosen;
+}

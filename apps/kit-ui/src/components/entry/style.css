@@ -1,0 +1,25 @@
+entry {
+  min-height: 28px;
+  padding: 0 9px;
+  border: 1px solid @chosen;
+  border-radius: var(--radius-control);
+  outline: none;
+  box-shadow: none;
+  background: @raised;
+  color: @text;
+  caret-color: @accent;
+}
+entry:focus-within {
+  border-color: @accent;
+}
+entry image {
+  color: @quiet;
+}
+entry selection {
+  background: alpha(@accent, 0.4);
+  color: @text;
+}
+.card entry,
+.prompt entry {
+  background: @ground;
+}

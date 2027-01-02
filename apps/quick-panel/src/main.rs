@@ -7,11 +7,8 @@
 //! like this, so nothing of that menu stays behind.
 //! `quick-panel bluetooth-status` prints waybar JSON on every Bluetooth change.
 
-mod calendar;
-mod lunar;
-mod power;
-mod status;
-mod window;
+mod pages;
+mod services;
 
 use std::cell::{Cell, RefCell};
 use std::os::unix::process::CommandExt;
@@ -19,13 +16,16 @@ use std::process::{Command, ExitCode};
 use std::rc::Rc;
 
 use gtk::prelude::{
-    ActionGroupExt, ActionMapExt, ApplicationExt, ApplicationExtManual, BoxExt, GtkWindowExt,
-    ObjectExt, WidgetExt,
+    ActionGroupExt, ActionMapExt, ApplicationExt, ApplicationExtManual, BoxExt, ObjectExt,
 };
 use gtk::{gio, glib};
 
-use devices::{Audio, Bluetooth, NetworkCards};
-use kit::ui;
+use devices::Audio;
+use kit_ui as ui;
+
+use pages::{calendar, panel, power};
+use services::power::act;
+use services::status;
 
 const MENUS: [&str; 3] = ["panel", "calendar", "power"];
 
@@ -40,7 +40,7 @@ struct State {
 }
 
 fn main() -> ExitCode {
-    kit::memory::draw_light();
+    desktop::memory::draw_light();
     let args: Vec<String> = std::env::args().skip(1).collect();
     let menu = match args.iter().map(String::as_str).collect::<Vec<_>>()[..] {
         [] => Some(MENUS[0]),
@@ -60,7 +60,7 @@ fn main() -> ExitCode {
         }
     };
     if let Some(action) = state.chosen.get() {
-        power::act(action);
+        act(action);
     }
     if state.menu.get().is_none() {
         // Another process waits already.
@@ -85,7 +85,7 @@ fn run(menu: Option<&str>) -> Result<Rc<State>, glib::Error> {
         .application_id("local.dotfiles.QuickPanel")
         .build();
     let state = Rc::new(State::default());
-    app.connect_startup(|_| window::load_css());
+    app.connect_startup(|_| ui::theme::load(&desktop::colors_file()));
     // The menus are actions, so that a click needs no second GTK: see
     // waybar/scripts/quick-panel.
     app.connect_activate(|_| {});
@@ -125,17 +125,13 @@ fn run(menu: Option<&str>) -> Result<Rc<State>, glib::Error> {
 /// Finding the font for a new size or weight takes some milliseconds: do it
 /// before the first click.
 fn load_fonts() {
-    let window = gtk::Window::new();
-    window.add_css_class("panel");
     let all = ui::vbox(0);
     for class in ["icon", "dim"] {
         all.append(&ui::label("\u{f057e} a", &[class]));
     }
     all.append(&calendar::build().0);
     all.append(&power::sample());
-    window.set_child(Some(&all));
-    window.measure(gtk::Orientation::Horizontal, -1);
-    window.destroy();
+    ui::warm_up(&all);
 }
 
 fn toggle(app: &gtk::Application, state: &State, menu: &'static str) {
@@ -149,47 +145,7 @@ fn toggle(app: &gtk::Application, state: &State, menu: &'static str) {
         "calendar" => calendar::open(app),
         "power" => power::open(app, &state.chosen),
         _ => {
-            state.audio.replace(Some(open(app)));
+            state.audio.replace(Some(panel::open(app)));
         }
     }
-}
-
-fn open(app: &gtk::Application) -> Rc<Audio> {
-    let audio = Audio::new();
-    let bluetooth = Bluetooth::new();
-    let content = ui::vbox(10);
-    content.append(&audio.root);
-    content.append(&NetworkCards::new(true).root);
-    content.append(&bluetooth.root);
-    let more = ui::action("All settings", {
-        let app = app.clone();
-        move || {
-            // Both are installed in the same directory.
-            let program = std::env::current_exe().unwrap_or_default();
-            if let Err(error) = Command::new(program.with_file_name("settings")).spawn() {
-                eprintln!("quick-panel: {error}");
-            }
-            app.quit();
-        }
-    });
-    more.set_halign(gtk::Align::End);
-    content.append(&more);
-    // Scrolls when the screen is too low for everything.
-    let panel = gtk::ScrolledWindow::builder()
-        .hscrollbar_policy(gtk::PolicyType::Never)
-        .propagate_natural_height(true)
-        .child(&content)
-        .css_classes(["panel"])
-        .width_request(380)
-        .halign(gtk::Align::End)
-        .valign(gtk::Align::Start)
-        .margin_top(8)
-        .margin_bottom(8)
-        .margin_end(8)
-        .build();
-
-    // Do not lose a PIN prompt to a stray click; Escape still works.
-    window::popup(app, &panel, move || !bluetooth.is_pairing());
-    audio.focus();
-    audio
 }

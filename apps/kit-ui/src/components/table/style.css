@@ -1,0 +1,109 @@
+columnview {
+  background: none;
+  color: @text;
+  margin: 0 8px;
+}
+columnview > header {
+  background: none;
+}
+columnview > header > button {
+  padding: 6px 10px;
+  border: none;
+  border-bottom: 1px solid @line;
+  border-radius: 0;
+  box-shadow: none;
+  background: none;
+  color: @quiet;
+  font-weight: 400;
+}
+columnview > header > button * {
+  font-size: var(--font-small);
+}
+columnview > header > button:hover {
+  color: @text;
+  background: @raised;
+}
+columnview > listview {
+  background: none;
+  padding: 0 0 6px;
+}
+columnview > listview > header {
+  padding: 0;
+  background: none;
+}
+columnview .section {
+  padding: 13px 10px 5px;
+  color: @quiet;
+  font-size: var(--font-small);
+  font-weight: 600;
+}
+columnview row {
+  background: none;
+  border-radius: var(--radius-item);
+}
+columnview row:hover {
+  background: @hover;
+}
+columnview row:selected {
+  background: @chosen;
+  color: @text;
+}
+columnview row:focus-visible {
+  outline: 1px solid @accent;
+  outline-offset: -1px;
+}
+columnview row > cell {
+  padding: 0;
+  border: none;
+}
+columnview .name {
+  padding: 4px 4px 4px 0;
+}
+columnview .count {
+  padding: 0 6px;
+  border-radius: var(--radius-row);
+  background: @raised;
+  color: @quiet;
+  font-size: var(--font-caption);
+}
+treeexpander {
+  padding-left: 6px;
+}
+treeexpander.flat {
+  padding-left: 10px;
+}
+/* As wide with an arrow as without one. */
+treeexpander expander,
+treeexpander indent {
+  min-width: 16px;
+  min-height: 16px;
+  margin: 0;
+  padding: 0;
+}
+treeexpander expander {
+  color: @quiet;
+  margin-right: 4px;
+}
+treeexpander indent {
+  margin-right: 4px;
+}
+columnview .value {
+  padding: 4px 10px;
+  color: alpha(@text, 0.88);
+  font-size: var(--font-small);
+  font-feature-settings: "tnum";
+}
+columnview .heat1 {
+  background: alpha(@accent, 0.06);
+}
+columnview .heat2 {
+  background: alpha(@accent, 0.14);
+}
+columnview .heat3 {
+  background: alpha(@accent, 0.26);
+  color: @text;
+}
+columnview .heat4 {
+  background: alpha(@accent, 0.42);
+  color: @text;
+}
