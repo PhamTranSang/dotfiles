@@ -28,3 +28,6 @@ strip = true
 [profile.screen]
 inherits = "release"
 panic = "abort"
+
+[profile.dev.package."*"]
+debug = false
