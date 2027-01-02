@@ -28,8 +28,9 @@ for app in "$@"; do
     failed=1
   fi
 done
-# The one that waits for a click is still the old version.
+# The one that waits for a click is still the old version. The new one writes to
+# the journal, not into this terminal.
 if [[ " $* " == *" quick-panel "* ]] && pkill -u "$UID" -f 'quick-panel hidden$'; then
-  setsid -f "$bin/quick-panel" hidden
+  setsid -f systemd-cat -t quick-panel "$bin/quick-panel" hidden </dev/null
 fi
 exit "$failed"
